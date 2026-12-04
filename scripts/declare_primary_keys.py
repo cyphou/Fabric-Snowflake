@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 KITS = ROOT / "kits"
@@ -101,8 +101,7 @@ LIMIT 3;
             target_zip.writestr("sql/05_cortex.sql", cortex.encode("utf-8"), compress_type=ZIP_DEFLATED)
             target_zip.writestr("sql/06_validate_cortex.sql", validation.encode("utf-8"), compress_type=ZIP_DEFLATED)
             for info, data in parts:
-                target_zip.writestr(ZipInfo(info.filename), data, compress_type=ZIP_DEFLATED)
-        archive.unlink()
+                target_zip.writestr(info, data)
         temp_name.replace(archive)
     except Exception:
         temp_name.unlink(missing_ok=True)

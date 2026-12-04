@@ -53,7 +53,6 @@ def package(archive: Path) -> None:
                 replaced.add(filename)
             if replaced != set(INJECT):
                 raise RuntimeError("Not all workshop guides were packaged")
-        archive.unlink()
         temporary.replace(archive)
     except Exception:
         temporary.unlink(missing_ok=True)

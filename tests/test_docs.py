@@ -1,10 +1,18 @@
+import csv
+import importlib.util
+import io
 import json
 import re
 import unittest
+from collections import defaultdict
+from decimal import Decimal
 from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("package_docs", ROOT / "scripts/package_docs.py")
+package_docs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(package_docs)
 
 
 class WorkshopDocsTests(unittest.TestCase):
@@ -46,8 +54,6 @@ class WorkshopDocsTests(unittest.TestCase):
                          "docs/scenario-finance.md"} <= entries)
                 self.assertTrue({"assets/Fabric-official.svg", "assets/Snowflake-official.png",
                                  "docs/assets/Fabric-official.svg", "docs/assets/Snowflake-official.png"} <= entries)
-                self.assertTrue({"assets/Fabric-official.svg", "assets/Snowflake-official.png",
-                                 "docs/assets/Fabric-official.svg", "docs/assets/Snowflake-official.png"} <= entries)
                 participant = archive.read("participant.md").decode("utf-8")
                 self.assertTrue("archive Industry extraite" in participant
                                 or "CrossLab Industry Snowflake archive" in participant)
@@ -61,6 +67,9 @@ class WorkshopDocsTests(unittest.TestCase):
                     self.assertIn("Fabric-official.svg", text)
                     self.assertIn("Snowflake-official.png", text)
                 prep = archive.read("preparation-snowflake.md").decode("utf-8")
+                for path in package_docs.INJECT:
+                    with self.subTest(archive=name, path=path):
+                        self.assertEqual(archive.read(path), package_docs.content_for_archive(path, name))
                 industry = archive.read("docs/scenario-industry.md").decode("utf-8")
                 finance = archive.read("docs/scenario-finance.md").decode("utf-8")
                 self.assertIn("un environnement Snowflake dédiés par industrie", prep)
@@ -95,6 +104,37 @@ class WorkshopDocsTests(unittest.TestCase):
                     self.assertIn("d3.x_SpendCategory", validation_sql)
                     self.assertIn("LO04", validation_sql)
                     self.assertIn("Energy & Utilities", validation_sql)
+
+    def test_reference_answers_match_packaged_data(self):
+        finance = ROOT / "kits/CrossLab-Finance-Snowflake.zip"
+        with ZipFile(finance) as archive:
+            expected = json.loads(archive.read("manifest.json"))["expected"]
+            rows = csv.DictReader(io.StringIO(archive.read("data/DemoOperatingSpend.csv").decode("utf-8")))
+            locations, categories = defaultdict(Decimal), defaultdict(Decimal)
+            for row in rows:
+                if "2026-07-01" <= row["MonthStart"] < "2026-10-01" and row["CurrencyCode"] == "USD":
+                    gap = Decimal(row["ActualAmount"]) - Decimal(row["BudgetAmount"])
+                    locations[row["LocationId"]] += gap
+                    if row["LocationId"] == expected["location"]:
+                        categories[row["SpendCategory"]] += gap
+            self.assertEqual(max(locations, key=locations.get), expected["location"])
+            self.assertEqual(locations[expected["location"]], Decimal(expected["overspend"]))
+            self.assertEqual(max(categories, key=categories.get), expected["category"])
+            self.assertEqual(categories[expected["category"]], Decimal(expected["category_gap"]))
+        industry = ROOT / "kits/CrossLab-Industry-Snowflake.zip"
+        with ZipFile(industry) as archive:
+            expected = json.loads(archive.read("manifest.json"))["expected"]
+            rows = csv.DictReader(io.StringIO(archive.read("data/DemoShiftPerformance.csv").decode("utf-8")))
+            totals = defaultdict(lambda: [0, 0, 0])
+            for row in rows:
+                if "2026-11-23" <= row["ProductionDate"] < "2026-11-30":
+                    values = totals[row["LineId"]]
+                    for index, field in enumerate(("PlannedUnits", "ProducedUnits", "RejectedUnits")):
+                        values[index] += int(row[field])
+            self.assertEqual(max(totals, key=lambda line: totals[line][0] - totals[line][1] + totals[line][2]), expected["line"])
+            planned, produced, rejected = totals[expected["line"]]
+            self.assertEqual((planned, produced - rejected, planned - produced + rejected, planned - produced, rejected),
+                             (expected["planned"], expected["good"], expected["shortfall"], expected["output_gap"], expected["rejected"]))
 
 
 if __name__ == "__main__":

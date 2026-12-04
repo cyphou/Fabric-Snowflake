@@ -13,7 +13,7 @@ Deux kits prêts à préparer un atelier Fabric × Snowflake sur les scénarios 
 - [`kits/CrossLab-Finance-Snowflake.zip`](kits/CrossLab-Finance-Snowflake.zip) — dépenses, budget/réalisé et analyse du dépassement.
 - [`kits/CrossLab-Industry-Snowflake.zip`](kits/CrossLab-Industry-Snowflake.zip) — performance de production, déficit d’unités bonnes et rejets.
 
-Chaque archive contient une fiche d’atelier, un guide opérateur, un parcours participant, cinq CSV synthétiques, les scripts SQL d’installation/chargement/contrôle, des clés primaires déclaratives alignées sur le manifeste de l’étoile, un agent Snowflake Cortex natif et des modèles optionnels pour OneLake/Iceberg et MCP. Retail fournit ses tables avec PK ; CrossLab déclare aussi explicitement les clés physiques des nouvelles tables Fact/Dimension. Chez Snowflake, ces PK standard documentent l’unicité et ne sont pas un mécanisme d’application comme dans une base OLTP : les scripts de recette contrôlent également doublons et orphelins.
+Chaque archive contient une fiche d’atelier, un guide opérateur, un parcours participant, cinq CSV synthétiques, les scripts SQL d’installation/chargement/contrôle, des clés primaires déclaratives alignées sur le manifeste de l’étoile, un script de création d’agent Snowflake Cortex natif et des modèles optionnels pour OneLake/Iceberg et MCP. Retail fournit ses tables avec PK ; CrossLab déclare aussi explicitement les clés physiques des nouvelles tables Fact/Dimension. Chez Snowflake, ces PK standard documentent l’unicité et ne sont pas un mécanisme d’application comme dans une base OLTP : les scripts de recette contrôlent également doublons et orphelins.
 
 ## Architecture par use case
 
@@ -63,7 +63,7 @@ L’alignement au cadre [Microsoft × Snowflake Retail](https://retail-simulator
 ## Démarrage
 
 1. Télécharger **une seule** archive, correspondant au domaine du groupe.
-2. Suivre `preparation-snowflake.md` avant l’atelier : vérifier le compte et le rôle Snowflake, créer le warehouse dédié, la base et le stage, charger les CSV, puis contrôler les cardinalités et le résultat métier.
+2. Suivre `preparation-snowflake.md` avant l’atelier : vérifier le compte et le rôle Snowflake, faire approuver le warehouse dédié et son coût avant sa création, préparer la base et le stage, charger les CSV, puis contrôler les cardinalités et le résultat métier. L’emploi d’un warehouse existant exige d’adapter et de vérifier les références du kit.
 3. Le script `02_upload_cli.sql` est propre au poste qui a créé le kit. Après extraction sur un autre ordinateur, exécuter `python -B prepare_upload.py`, puis lancer le SQL produit avec Snowflake CLI. Snowsight peut aussi téléverser les fichiers manuellement au stage.
 4. Suivre `participant.md` pendant l’atelier : observer Fabric et le rapport Power BI, comparer le snapshot Snowflake, puis distinguer la lecture OneLake via Iceberg de l’appel au Data Agent publié par MCP.
 
@@ -72,5 +72,9 @@ L’alignement au cadre [Microsoft × Snowflake Retail](https://retail-simulator
 Les archives Finance et Industry sont liées aux Lakehouses et Data Agents de référence **group 01**. Ne pas exécuter leurs modèles OneLake/MCP sur les groupes 02/03 sans remplacer et vérifier explicitement les IDs, autorisations, endpoint et chemins de métadonnées correspondants.
 
 Les CSV sont synthétiques. Les scripts sont des livrables d’atelier ; ils n’ont pas été exécutés contre un compte Snowflake. Aucun warehouse, rôle, consentement, volume OneLake, miroir Fabric, OAuth ou connecteur MCP n’est créé ou accordé par ce dépôt. Les parcours Iceberg et MCP restent optionnels et doivent être validés séparément par les administrateurs des deux plateformes. Ne pas placer de secret, jeton ou consentement dans le dépôt.
+
+## Maintenance des kits
+
+Les SQL et les données de référence sont stockés dans les archives ; les guides sources sont dans `docs/`. Après modification des guides, exécuter `python -B scripts/package_docs.py` pour les recopier dans les deux ZIP. Le script `python -B scripts/declare_primary_keys.py` finalise les PK, les relations et les validations SQL des deux archives. Exécuter ensuite `python -B -m unittest discover -s tests -p 'test_*.py' -v` : les tests contrôlent notamment la synchronisation des guides, l’intégrité des ZIP et les résultats métier calculés sur les CSV. Ces contrôles locaux ne remplacent pas une validation dans Snowflake avec le rôle participant, notamment dans le Playground Cortex.
 
 Références : [préparation Retail](https://marc-hadjeje.github.io/lab-snowflake/preparation-snowflake.html) · [atelier participant Retail](https://marc-hadjeje.github.io/lab-snowflake/participant.html) · [Snowflake avec Iceberg dans OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-iceberg-snowflake) · [Data Agent Fabric via MCP](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-mcp-server).
