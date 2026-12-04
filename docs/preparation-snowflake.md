@@ -8,6 +8,8 @@
 
 Le [Track Retail de référence](https://retail-simulator-swc-412553.azurewebsites.net/labs/Microsoft-Snowflake-Cross-Lab.html#cross-lab-environments) définit le mode opératoire commun : **un environnement Fabric et un environnement Snowflake dédiés par industrie**, les assets Microsoft déjà préparés, les données/warehouse et agents préparés côté Snowflake, des comptes/roles participants limités, et des connexions testées avec les identités qui travailleront dans l’atelier. Les SE guident la lecture croisée ; ils n’ouvrent pas des droits larges en séance.
 
+**Différence de provisionnement :** Retail demande d’utiliser le warehouse existant fourni (par exemple `COMPUTE_WH`) et son SQL de setup ne crée pas de warehouse. Les archives CrossLab incluent `00_create_warehouse.sql` à la demande du lab CrossLab : il crée un XSMALL dédié. Ne l’exécuter que si l’admin Snowflake a approuvé ce coût et `CREATE WAREHOUSE`; ne pas créer un second warehouse pour le Retail.
+
 Le scénario Retail donne l’exemple opérationnel. L’architecture se spécialise ensuite selon le système maître du métier : Industry garde les données opérationnelles dans Fabric et utilise Snowflake pour CRM ; Finance garde le domaine Finance dans Snowflake et utilise Fabric pour le self-service (dont SharePoint). Pour chaque spécialité, les agents doivent répondre seuls avant d’être réunis par un orchestrateur approuvé. Le miroir, OneLake/Iceberg et MCP sont des ponts différents, ajoutés seulement si le cas d’usage les exige et vérifiés séparément.
 
 ## Choisir le scénario
@@ -82,6 +84,7 @@ Tester séparément : Cortex sur les vues Snowflake approuvées ; la connexion S
 
 ### Snowflake lit Fabric via OneLake / Iceberg
 
+- **Ne copiez pas le SQL d’un parcours vers l’autre.** Le Retail actuel crée une intégration Snowflake `TABLE_FORMAT = DELTA`, puis référence ses shortcuts KQL précréés avec `BASE_LOCATION` et `AUTO_REFRESH` (voir le [script Retail](https://github.com/marc-hadjeje/lab-snowflake/blob/main/sql/00_connect_rti_onelake_TEMPLATE.sql)). Le CrossLab utilise les tables Delta normales de son Lakehouse comme Iceberg virtualisé : intégration `TABLE_FORMAT = ICEBERG`, conversion confirmée et `METADATA_FILE_PATH` vers la dernière version réellement observée. Le but des deux chemins est la lecture OneLake sans copie ; formats de catalogue et enregistrement des tables diffèrent.
 - **Industry** : vérifier la conversion Delta→Iceberg, le fichier `.metadata.json` le plus récent, la casse et les types physiques des cinq tables ; générer les scripts de métadonnées depuis les cinq chemins réellement observés avec `prepare_iceberg.py`.
 - **Finance** : ne publier vers Snowflake que les tables SharePoint préparées dans Fabric, après contrôle de la classification et de la conversion Iceberg. Ne jamais connecter Snowflake directement à un site SharePoint par cette étape.
 - **Retail** : suivre la section « lire les ventes Fabric dans Snowflake » du [guide participant Retail](https://marc-hadjeje.github.io/lab-snowflake/participant.html). Confirmer dans Fabric les trois raccourcis `snowflake_live/RetailEvents`, `RetailCatalog` et `RetailStock`, puis utiliser le volume, le catalogue et les noms Iceberg exacts du compte préparé. Ne transposez pas les scripts CrossLab.

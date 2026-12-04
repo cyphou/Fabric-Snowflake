@@ -13,7 +13,7 @@ Deux kits prêts à préparer un atelier Fabric × Snowflake sur les scénarios 
 - [`kits/CrossLab-Finance-Snowflake.zip`](kits/CrossLab-Finance-Snowflake.zip) — dépenses, budget/réalisé et analyse du dépassement.
 - [`kits/CrossLab-Industry-Snowflake.zip`](kits/CrossLab-Industry-Snowflake.zip) — performance de production, déficit d’unités bonnes et rejets.
 
-Chaque archive contient une fiche d’atelier, un guide opérateur, un parcours participant, cinq CSV synthétiques, les scripts SQL d’installation/chargement/contrôle, un modèle sémantique en étoile, un agent Snowflake Cortex natif et des modèles optionnels pour OneLake/Iceberg et MCP.
+Chaque archive contient une fiche d’atelier, un guide opérateur, un parcours participant, cinq CSV synthétiques, les scripts SQL d’installation/chargement/contrôle, des clés primaires déclaratives alignées sur le manifeste de l’étoile, un agent Snowflake Cortex natif et des modèles optionnels pour OneLake/Iceberg et MCP. Retail fournit ses tables avec PK ; CrossLab déclare aussi explicitement les clés physiques des nouvelles tables Fact/Dimension. Chez Snowflake, ces PK standard documentent l’unicité et ne sont pas un mécanisme d’application comme dans une base OLTP : les scripts de recette contrôlent également doublons et orphelins.
 
 ## Architecture par use case
 

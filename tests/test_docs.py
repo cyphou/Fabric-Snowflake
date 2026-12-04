@@ -1,3 +1,5 @@
+import json
+import re
 import unittest
 from pathlib import Path
 from zipfile import ZipFile
@@ -67,6 +69,32 @@ class WorkshopDocsTests(unittest.TestCase):
                 self.assertIn('src="assets/Fabric-official.svg"', prep)
                 self.assertIn('src="assets/Fabric-official.svg"', participant)
                 self.assertIn('src="assets/Fabric-official.svg"', industry)
+                manifest = json.loads(archive.read("manifest.json"))
+                setup = archive.read("sql/01_setup.sql").decode("utf-8")
+                semantic_sql = archive.read("sql/04_semantic_view.sql").decode("utf-8")
+                agent_sql = archive.read("sql/05_cortex.sql").decode("utf-8")
+                validation_sql = archive.read("sql/06_validate_cortex.sql").decode("utf-8")
+                for table, spec in manifest["tables"].items():
+                    with self.subTest(archive=name, table=table):
+                        expected_pk = f"PRIMARY KEY ({', '.join(spec['keys'])})"
+                        self.assertEqual(setup.count(expected_pk), 1)
+                        statement = re.search(rf"CREATE TABLE [^;]*?{re.escape(table)} \((.*?)\);", setup, re.S)
+                        self.assertIsNotNone(statement)
+                        self.assertIn(expected_pk, statement.group(1))
+                self.assertIn("query_timeout: 60", agent_sql)
+                self.assertIn("DESCRIBE AGENT", validation_sql)
+                self.assertEqual(len(re.findall(r"REFERENCES d\d+ \([A-Za-z]\w*\)", semantic_sql)), 4)
+                if manifest["group"].startswith("wks_refinery_"):
+                    for column in ("f.planned", "f.good", "f.shortfall", "f.output_gap", "f.rejected", "d2.x_LineId"):
+                        self.assertIn(column, validation_sql)
+                    self.assertIn("2026-11-23", validation_sql)
+                    self.assertIn("2026-11-30", validation_sql)
+                    self.assertIn("P02-L03", validation_sql)
+                else:
+                    self.assertIn("d2.x_LocationId", validation_sql)
+                    self.assertIn("d3.x_SpendCategory", validation_sql)
+                    self.assertIn("LO04", validation_sql)
+                    self.assertIn("Energy & Utilities", validation_sql)
 
 
 if __name__ == "__main__":
