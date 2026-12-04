@@ -1,5 +1,11 @@
 # Kits Snowflake CrossLab — Finance & Industry
 
+<p align="center">
+	<img src="docs/assets/Snowflake-official.png" alt="Snowflake" height="42">
+	&nbsp;&nbsp;&nbsp;
+	<img src="docs/assets/Fabric-official.svg" alt="Microsoft Fabric" height="52">
+</p>
+
 Deux kits prêts à préparer un atelier Fabric × Snowflake sur les scénarios synthétiques CrossLab : **un kit Finance** et **un kit Industry (Refinery)**. Le déroulé reprend la structure de la préparation Snowflake Retail et de son atelier participant de 90 minutes.
 
 ## Kits
@@ -8,6 +14,39 @@ Deux kits prêts à préparer un atelier Fabric × Snowflake sur les scénarios 
 - [`kits/CrossLab-Industry-Snowflake.zip`](kits/CrossLab-Industry-Snowflake.zip) — performance de production, déficit d’unités bonnes et rejets.
 
 Chaque archive contient une fiche d’atelier, un guide opérateur, un parcours participant, cinq CSV synthétiques, les scripts SQL d’installation/chargement/contrôle, un modèle sémantique en étoile, un agent Snowflake Cortex natif et des modèles optionnels pour OneLake/Iceberg et MCP.
+
+## Architecture par use case
+
+```mermaid
+flowchart LR
+	subgraph R[Retail · référence]
+		RF[Fabric · RTI et Data Agent] -->|ventes OneLake / Iceberg| RS[Snowflake · contexte objectifs]
+		RS -->|miroir ciblé| RF
+		RF --> RA[Hôte commun · agents Fabric + Cortex]
+		RS --> RA
+	end
+	subgraph I[Industry · cible à valider]
+		IF[Fabric · opérations] --> IA[Data Agent Industry]
+		IS[Snowflake · CRM] --> IC[Cortex CRM]
+		IA --> IH[Orchestrateur approuvé]
+		IC --> IH
+	end
+	subgraph FN[Finance · cible à valider]
+		FS[Snowflake · Finance] --> FC[Cortex Finance]
+		SP[SharePoint approuvé] --> FF[Fabric · self-service]
+		FF --> FA[Data Agent self-service]
+		FC --> FH[Orchestrateur approuvé]
+		FA --> FH
+	end
+	classDef fabric fill:#073f3b,stroke:#36cbb4,color:#f3f7fc,stroke-width:2px
+	classDef snow fill:#102f52,stroke:#38b5ee,color:#f3f7fc,stroke-width:2px
+	classDef bridge fill:#443718,stroke:#ffcc70,color:#fff2cf,stroke-dasharray:6 4
+	class RF,IF,IA,FF,FA,SP fabric
+	class RS,IS,IC,FS,FC snow
+	class RA,IH,FH bridge
+```
+
+Les flèches représentent des flux proposés : **les pointillés/bridges et les accès inter-agents ne sont pas déclarés déployés** sans test et approbation par les owners. Les archives restent des exemples synthétiques ; Retail s’appuie sur son environnement et son dépôt spécifiques.
 
 ## Guides de fonctionnement et d’usage
 

@@ -1,6 +1,17 @@
 # Atelier participant — parcours Retail, Industry et Finance
 
+<p><img src="assets/Snowflake-official.png" alt="Snowflake" height="32"> &nbsp; <strong>+</strong> &nbsp; <img src="assets/Fabric-official.svg" alt="Microsoft Fabric" height="42"></p>
+
 Ce guide reprend le format d’animation du [lab Retail](https://marc-hadjeje.github.io/lab-snowflake/participant.html). Les **trois scénarios sont distincts** : utilisez la fiche et les accès de votre atelier. Les deux ZIP CrossLab contiennent seulement des exemples Finance et Industry ; les assets Retail proviennent d’un environnement séparé. Aucun parcours n’implique que l’autre système, les tables ou les agents sont déjà connectés.
+
+```mermaid
+flowchart LR
+	P[Préparer les accès] --> D[Lire les données]
+	D --> V[Vérifier la référence]
+	V --> A[Interroger les agents séparément]
+	A --> J[Question croisée si le pont est validé]
+	J --> R[Restituer et tracer]
+```
 
 ## Avant de commencer
 

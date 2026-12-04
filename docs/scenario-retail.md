@@ -1,25 +1,38 @@
 # Scénario Retail — fonctionnement et frontières des flux
 
+<p><img src="assets/Fabric-official.svg" alt="Microsoft Fabric" height="38"> &nbsp; <strong>LIVE & OBJECTIFS MIROIR</strong> &nbsp; ⇄ &nbsp; <img src="assets/Snowflake-official.png" alt="Snowflake" height="30"> &nbsp; <strong>CONTEXTE & DÉTAIL</strong></p>
+
 Ce scénario est la référence Retail existante, distincte du kit Industry de ce dépôt. Suivez les [prérequis et IDs groupe](https://marc-hadjeje.github.io/lab-snowflake/participant.html) ainsi que le [guide de préparation Snowflake](https://marc-hadjeje.github.io/lab-snowflake/preparation-snowflake.html). N’utilisez que des environnements déjà approuvés.
 
 ## Architecture logique
 
 ```mermaid
 flowchart LR
-    SIM[Simulateur Retail] --> EV[Fabric Eventstream]
-    EV --> EH[Eventhouse / RetailOperations]
-    EH --> D[Dashboard RTI]
-    EH --> LIVE[Data Agent Fabric live]
-    EH --> SH[OneLake shortcut / RetailReference]
-    SH --> SREAD[Snowflake : Iceberg lecture seule]
-    SN[Snowflake natif : SALES_TARGET_RATE + DIM_PRODUCT] --> MIRROR[Fabric Mirrored database]
-    MIRROR --> AG[Data Agent Fabric RTI + objectifs]
-    PBI[Rapport agrégé Power BI préparé] --> SEM[Modèle sémantique agrégé]
-    SEM --> FR[Agent Fabric de pilotage]
-    CX[Agent Cortex Snowflake détaillé] --> F[Routeur Foundry préparé]
-    FR --> F
-    LIVE --> F
+    subgraph FAB[Microsoft Fabric · plateforme de départ]
+        SIM[Simulateur Retail] --> EV[Eventstream]
+        EV --> EH[Eventhouse / RetailOperations]
+        EH --> D[Dashboard RTI]
+        EH --> LIVE[Data Agent Fabric live]
+        EH --> SH[OneLake shortcut / RetailReference]
+        PBI[Rapport agrégé préparé] --> SEM[Modèle sémantique agrégé]
+        SEM --> FR[Agent Fabric de pilotage]
+        MIRROR[Mirrored database ciblée] --> AG[Data Agent RTI + objectifs]
+    end
+    subgraph SNOW[Snowflake · contexte objectifs et détail]
+        SN[Objectifs natifs et historique] --> MIRROR
+        SN --> CX[Agent Cortex détaillé]
+        SH -.->|lecture seule Iceberg| SREAD[Références tables dans Snowflake]
+    end
+    LIVE --> F[Routeur Foundry préparé]
     AG --> F
+    FR --> F
+    CX --> F
+    classDef fabric fill:#073f3b,stroke:#36cbb4,color:#f3f7fc,stroke-width:2px
+    classDef snow fill:#102f52,stroke:#38b5ee,color:#f3f7fc,stroke-width:2px
+    classDef bridge fill:#443718,stroke:#ffcc70,color:#fff2cf,stroke-dasharray:6 4
+    class SIM,EV,EH,D,LIVE,SH,PBI,SEM,FR,MIRROR,AG fabric
+    class SN,CX,SREAD snow
+    class F bridge
 ```
 
 Le track Retail de référence présente Fabric comme l’environnement de départ : Eventstream, Eventhouse, dashboards, modèle/rapport et agents publiés. Snowflake apporte le contexte synthétique des campagnes/objectifs ainsi que le Cortex détaillé. Les équipes construisent et testent les ponts dans les deux sens : miroir des deux tables d’objectifs vers Fabric, et lecture Snowflake des tables sélectionnées du Lakehouse via OneLake. Le scénario agrégé utilise un **agent Fabric distinct** du Data Agent RTI ; le routeur Foundry peut faire appel aux spécialistes selon la question.

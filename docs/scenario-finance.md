@@ -1,26 +1,35 @@
 # Scénario Finance — fonctionnement et frontières des flux
 
+<p><img src="assets/Snowflake-official.png" alt="Snowflake" height="30"> &nbsp; <strong>FINANCE</strong> &nbsp; ⇄ &nbsp; <img src="assets/Fabric-official.svg" alt="Microsoft Fabric" height="38"> &nbsp; <strong>SELF-SERVICE / SHAREPOINT</strong></p>
+
 Cette architecture reprend le principe Retail « Fabric détecte et contextualise, Snowflake apporte son expertise, les agents coopèrent », mais respecte le placement indiqué pour Finance : **le domaine financier est dans Snowflake ; le self-service est dans Fabric, avec SharePoint comme une de ses sources**. Il s’agit du scénario cible fourni pour cadrage : les données, connexions, rôles, rapports, agents et flux SharePoint/OneLake doivent être confirmés auprès de leurs propriétaires avant de le déclarer déployé.
 
 ## Architecture logique cible
 
 ```mermaid
 flowchart LR
-    FIN[Sources Finance autorisées] --> SN[Snowflake : données financières gouvernées]
-    SN --> SV[Semantic views et métriques Finance]
-    SV --> CX[Cortex Agent Finance]
-
-    SP[SharePoint : contenus self-service autorisés] --> FAB[Connexion SharePoint / ingestion gouvernée Fabric]
-    FAB --> LH[Lakehouse Fabric : données self-service préparées]
-    LH --> SM[Modèle sémantique / rapport self-service]
-    SM --> DA[Fabric Data Agent self-service]
-
-    SN -. miroir étroit, facultatif et approuvé .-> MIR[Fabric Mirrored database]
-    MIR -. données financières sélectionnées uniquement .-> SM
-    LH -. lecture OneLake Iceberg, facultative .-> SREAD[Snowflake : contexte self-service Fabric]
-
-    CX --> ROUTER[Orchestrateur approuvé : CoWork / Foundry / hôte validé]
+    subgraph S[Snowflake · système maître Finance]
+        FIN[Sources Finance autorisées] --> SN[Données financières gouvernées]
+        SN --> SV[Semantic views et métriques Finance]
+        SV --> CX[Cortex Agent Finance]
+    end
+    subgraph F[Microsoft Fabric · self-service]
+        SP[SharePoint · contenus autorisés] --> FAB[Connexion et ingestion gouvernées]
+        FAB --> LH[Lakehouse · données préparées]
+        LH --> SM[Modèle sémantique et rapport]
+        SM --> DA[Fabric Data Agent self-service]
+        MIR[Mirrored database Finance ciblée] -.-> SM
+    end
+    SN -.->|miroir Finance autorisé| MIR
+    LH -.->|lecture OneLake / Iceberg| SREAD[Contexte self-service dans Snowflake]
+    CX --> ROUTER[Orchestrateur approuvé]
     DA --> ROUTER
+    classDef fabric fill:#073f3b,stroke:#36cbb4,color:#f3f7fc,stroke-width:2px
+    classDef snow fill:#102f52,stroke:#38b5ee,color:#f3f7fc,stroke-width:2px
+    classDef bridge fill:#443718,stroke:#ffcc70,color:#fff2cf,stroke-dasharray:6 4
+    class SP,FAB,LH,SM,DA,MIR fabric
+    class FIN,SN,SV,CX,SREAD snow
+    class ROUTER bridge
 ```
 
 **Sens des données :** le système maître Finance est Snowflake. SharePoint ne devient pas une base financière : ses éléments destinés au self-service sont sélectionnés, contrôlés et préparés dans Fabric. Si une question exige de joindre les deux domaines dans Fabric, l’administrateur Snowflake/Fabric peut mirrorer seulement les tables financières explicitement autorisées. Pour une question pilotée dans Snowflake, Snowflake peut lire les tables Fabric publiées pour le self-service via les métadonnées OneLake/Iceberg. Le miroir et Iceberg sont des ponts indépendants et facultatifs ; ni l’un ni l’autre n’est le Data Agent ou l’orchestrateur.

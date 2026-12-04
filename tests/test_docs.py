@@ -25,6 +25,11 @@ class WorkshopDocsTests(unittest.TestCase):
         self.assertIn("ne contient pas les données SharePoint", finance)
         self.assertIn("Data Agent publié", participant)
         self.assertIn("SharePoint", participant)
+        for guide in (retail, industry, finance, prep, participant):
+            self.assertIn("Snowflake-official.png", guide)
+            self.assertIn("Fabric-official.svg", guide)
+            self.assertIn("```mermaid", guide)
+            self.assertNotIn("''", guide)
         self.assertIn("non testé", prep)
         self.assertIn("aucun", prep.lower())
 
@@ -36,6 +41,10 @@ class WorkshopDocsTests(unittest.TestCase):
                 self.assertTrue({"preparation-snowflake.md", "participant.md",
                          "docs/scenario-retail.md", "docs/scenario-industry.md",
                          "docs/scenario-finance.md"} <= entries)
+                self.assertTrue({"assets/Fabric-official.svg", "assets/Snowflake-official.png",
+                                 "docs/assets/Fabric-official.svg", "docs/assets/Snowflake-official.png"} <= entries)
+                self.assertTrue({"assets/Fabric-official.svg", "assets/Snowflake-official.png",
+                                 "docs/assets/Fabric-official.svg", "docs/assets/Snowflake-official.png"} <= entries)
                 participant = archive.read("participant.md").decode("utf-8")
                 self.assertTrue("archive Industry extraite" in participant
                                 or "CrossLab Industry Snowflake archive" in participant)
@@ -45,12 +54,18 @@ class WorkshopDocsTests(unittest.TestCase):
                     text = archive.read(guide).decode("utf-8")
                     self.assertNotIn("../kits/", text)
                     self.assertNotIn("../docs/", text)
+                    self.assertIn("```mermaid", text)
+                    self.assertIn("Fabric-official.svg", text)
+                    self.assertIn("Snowflake-official.png", text)
                 prep = archive.read("preparation-snowflake.md").decode("utf-8")
                 industry = archive.read("docs/scenario-industry.md").decode("utf-8")
                 finance = archive.read("docs/scenario-finance.md").decode("utf-8")
                 self.assertIn("un environnement Snowflake dédiés par industrie", prep)
                 self.assertIn("CRM est dans Snowflake", industry)
                 self.assertIn("self-service est dans Fabric", finance)
+                self.assertIn('src="assets/Fabric-official.svg"', prep)
+                self.assertIn('src="assets/Fabric-official.svg"', participant)
+                self.assertIn('src="assets/Fabric-official.svg"', industry)
 
 
 if __name__ == "__main__":

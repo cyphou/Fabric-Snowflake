@@ -1,25 +1,35 @@
 # Scénario Industry (Refinery) — fonctionnement et frontières des flux
 
+<p><img src="assets/Fabric-official.svg" alt="Microsoft Fabric" height="38"> &nbsp; <strong>OPÉRATIONS</strong> &nbsp; ⇄ &nbsp; <img src="assets/Snowflake-official.png" alt="Snowflake" height="30"> &nbsp; <strong>CRM</strong></p>
+
 L’architecture cible suit le principe du [Track Retail](https://retail-simulator-swc-412553.azurewebsites.net/labs/Microsoft-Snowflake-Cross-Lab.html) mais inverse le système maître du scénario : **la majorité des données opérationnelles Industry est dans Fabric ; le CRM est dans Snowflake**. Il faut confirmer cette répartition, les propriétaires, tables, champs, fréquence et autorisations auprès des équipes avant de déclarer les flux en service.
 
 ## Architecture logique
 
 ```mermaid
 flowchart LR
-    OPS[Sources opérationnelles Industry] --> FABRIC[Fabric : Lakehouse + pipeline + modèle en étoile]
-    FABRIC --> PBI[Rapport Power BI Industry]
-    FABRIC --> FDA[Data Agent Fabric : production]
-
-    CRM[CRM gouverné] --> SNOW[Snowflake : source CRM]
-    SNOW --> SEM[Semantic view CRM]
-    SEM --> CORTEX[Cortex Agent CRM]
-
-    SNOW -. miroir étroit, facultatif et approuvé .-> MIRROR[Fabric Mirrored database CRM]
-    MIRROR -. attributs CRM sélectionnés .-> MODEL[Modèle / agent Fabric combiné]
-    FABRIC -. tables opérationnelles retenues via OneLake Iceberg .-> SFREAD[Snowflake : contexte production]
-
-    FDA --> ROUTER[Orchestrateur approuvé : CoWork / Foundry / hôte validé]
+    subgraph F[Microsoft Fabric · système opérationnel]
+        OPS[Sources opérationnelles Industry] --> FABRIC[Lakehouse + pipeline + modèle en étoile]
+        FABRIC --> PBI[Rapport Power BI Industry]
+        FABRIC --> FDA[Data Agent Fabric · production]
+        MIRROR[Mirrored database CRM ciblée]
+        MIRROR --> MODEL[Modèle ou agent Fabric combiné]
+    end
+    subgraph S[Snowflake · source CRM]
+        CRM[CRM gouverné] --> SNOW[Tables CRM autorisées]
+        SNOW --> SEM[Semantic view CRM]
+        SEM --> CORTEX[Cortex Agent CRM]
+    end
+    SNOW -.->|miroir facultatif, approuvé| MIRROR
+    FABRIC -.->|lecture OneLake / Iceberg| SFREAD[Contexte production dans Snowflake]
+    FDA --> ROUTER[Orchestrateur approuvé]
     CORTEX --> ROUTER
+    classDef fabric fill:#073f3b,stroke:#36cbb4,color:#f3f7fc,stroke-width:2px
+    classDef snow fill:#102f52,stroke:#38b5ee,color:#f3f7fc,stroke-width:2px
+    classDef bridge fill:#443718,stroke:#ffcc70,color:#fff2cf,stroke-dasharray:6 4
+    class OPS,FABRIC,PBI,FDA,MIRROR,MODEL fabric
+    class CRM,SNOW,SEM,CORTEX,SFREAD snow
+    class ROUTER bridge
 ```
 
 Fabric demeure le système maître opérationnel pour production, lignes, shifts, dates et mesures. Snowflake demeure le système CRM. Si une question exige la relation d’un client avec un incident, un ordre, une ligne ou une période de production, le métier doit valider la clé de rapprochement et l’éligibilité des données CRM avant de choisir le pont. Un miroir CRM ne porte que les tables/champs minimaux vers Fabric ; le chemin Iceberg est une lecture Snowflake de tables Fabric publiées. Aucune flèche pointillée n’est activée par la seule présence de ce schéma.

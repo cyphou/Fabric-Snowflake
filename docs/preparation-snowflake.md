@@ -1,5 +1,7 @@
 # Préparation Snowflake — guide organisateur
 
+<p><img src="assets/Snowflake-official.png" alt="Snowflake" height="32"> &nbsp; <strong>+</strong> &nbsp; <img src="assets/Fabric-official.svg" alt="Microsoft Fabric" height="42"></p>
+
 **À exécuter avant l’atelier.** Ce dépôt regroupe deux parcours distincts, qui suivent le même principe que le [guide de préparation Retail](https://marc-hadjeje.github.io/lab-snowflake/preparation-snowflake.html) : réserver les ressources, charger et vérifier une source, préparer l’agent, puis valider séparément chaque connexion externe. Ne présentez jamais une étape documentée comme une étape déployée.
 
 ## Alignement avec le cadre Microsoft × Snowflake
@@ -17,6 +19,22 @@ Le scénario Retail donne l’exemple opérationnel. L’architecture se spécia
 | Retail | Kit et assets décrits par le [guide Retail officiel](https://marc-hadjeje.github.io/lab-snowflake/preparation-snowflake.html) | Observer les ventes RTI dans Fabric, apporter les objectifs Snowflake par mirroring, puis comparer les résultats et suivre les transactions. | Utiliser l’environnement et les scripts Retail dédiés ; ils ne sont pas inclus dans le ZIP Industry. Assets, accès, rapports et routeur Foundry doivent être contrôlés avant la session. |
 
 Le [scénario Industry](scenario-industry.md) et le [scénario Finance](scenario-finance.md) décrivent les architectures métier cibles. Le [scénario Retail](scenario-retail.md) est le modèle de fonctionnement du programme croisé. Finance n’est pas le parcours Retail : il n’y a ni simulateur de tickets, ni miroir d’objectifs Retail.
+
+```mermaid
+flowchart LR
+	R[Retail : Fabric live] -->|objectifs mirrorés| F[Fabric agent]
+	R -->|ventes OneLake / Iceberg| S[Snowflake]
+	I[Industry : production Fabric] --> AI[Agent Fabric]
+	IC[CRM Snowflake] --> AC[Cortex CRM]
+	FN[Finance Snowflake] --> AF[Cortex Finance]
+	SP[SharePoint approuvé] --> FS[Fabric self-service]
+	AI --> H[Orchestrateur testé]
+	AC --> H
+	AF --> H
+	FS --> H
+```
+
+Les flèches représentent des chemins candidats propres à chaque scénario. Les flèches de mirroring et d’accès OneLake n’existent qu’après approbation, configuration et test.
 
 ## 1. Contrôles communs de sécurité et de compte
 

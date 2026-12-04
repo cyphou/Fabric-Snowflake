@@ -14,10 +14,16 @@ INJECT = {
     "docs/scenario-retail.md": GUIDES / "scenario-retail.md",
     "docs/scenario-industry.md": GUIDES / "scenario-industry.md",
     "docs/scenario-finance.md": GUIDES / "scenario-finance.md",
+    "assets/Fabric-official.svg": GUIDES / "assets/Fabric-official.svg",
+    "assets/Snowflake-official.png": GUIDES / "assets/Snowflake-official.png",
+    "docs/assets/Fabric-official.svg": GUIDES / "assets/Fabric-official.svg",
+    "docs/assets/Snowflake-official.png": GUIDES / "assets/Snowflake-official.png",
 }
 
 
 def content_for_archive(path: str, archive: str) -> bytes:
+    if path.startswith(("assets/", "docs/assets/")):
+        return INJECT[path].read_bytes()
     text = INJECT[path].read_text(encoding="utf-8")
     text = text.replace("(scenario-retail.md)", "(docs/scenario-retail.md)")
     text = text.replace("(scenario-industry.md)", "(docs/scenario-industry.md)")
