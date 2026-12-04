@@ -1,6 +1,6 @@
-# Atelier participant — parcours Industry et Retail
+# Atelier participant — parcours Retail, Industry et Finance
 
-Ce guide reprend le format d’animation du [lab Retail](https://marc-hadjeje.github.io/lab-snowflake/participant.html). Les deux scénarios sont **distincts** : utilisez les liens et la fiche correspondant à l’environnement préparé. Le ZIP Industry ne contient pas les ressources Retail, et les ressources Retail ne valident pas les connexions Industry.
+Ce guide reprend le format d’animation du [lab Retail](https://marc-hadjeje.github.io/lab-snowflake/participant.html). Les **trois scénarios sont distincts** : utilisez la fiche et les accès de votre atelier. Les deux ZIP CrossLab contiennent seulement des exemples Finance et Industry ; les assets Retail proviennent d’un environnement séparé. Aucun parcours n’implique que l’autre système, les tables ou les agents sont déjà connectés.
 
 ## Avant de commencer
 
@@ -53,7 +53,7 @@ Montrez le dashboard live, les objectifs miroir, un événement Fabric vu dans S
 
 # Parcours Industry (Refinery) — même question dans les deux plateformes · 90 min
 
-Utilisez l’archive [`CrossLab-Industry-Snowflake.zip`](../kits/CrossLab-Industry-Snowflake.zip). Son instantané est synthétique et couvre **le 23 novembre inclus au 30 novembre exclu 2026**. Il n’y a pas de simulateur RTI, de tickets Retail ni de miroir d’objectifs Retail dans ce kit.
+Utilisez l’archive [`CrossLab-Industry-Snowflake.zip`](../kits/CrossLab-Industry-Snowflake.zip) comme démonstration Snowflake. Dans l’architecture métier cible, la majorité des données opérationnelles est dans Fabric et le CRM est dans Snowflake. Le ZIP ne contient aucune table CRM. Son instantané de production est synthétique et couvre **le 23 novembre inclus au 30 novembre exclu 2026**. Il n’y a pas de simulateur RTI, de tickets Retail ni de miroir d’objectifs Retail dans ce kit.
 
 Voir aussi [le schéma et la préparation du scénario Industry](scenario-industry.md).
 
@@ -82,6 +82,32 @@ L’interface directe du Data Agent et un client MCP autonome sont des tests sé
 ## 5. Comparer et restituer · 10 min
 
 Montrez le même KPI dans Power BI, la référence native Snowflake, l’éventuelle lecture OneLake et l’éventuelle réponse Data Agent MCP. Assurez-vous que période, ligne, unités et source concordent. Distinguez les tests réussis, non testés et bloqués ; une réponse cohérente ne constitue pas une preuve d’accès à la source attendue.
+
+# Parcours Finance — Finance Snowflake, self-service Fabric · 90 min
+
+Utilisez le ZIP [`CrossLab-Finance-Snowflake.zip`](../kits/CrossLab-Finance-Snowflake.zip) pour répéter les contrôles du warehouse, des données synthétiques, de la vue étoile et de Cortex. **Ce ZIP n’est pas le système Finance d’entreprise et ne contient pas les éléments SharePoint self-service.** Dans l’architecture cible, les données du domaine Finance sont gouvernées dans Snowflake ; le self-service est dans Fabric, notamment via une connexion SharePoint approuvée. Le groupe de l’atelier doit fournir une fiche avec le cas, la période, le workspace, les objets, les rôles et les connexions réellement testées.
+
+Voir aussi [l’architecture Finance](scenario-finance.md).
+
+## 1. Comprendre les deux domaines · 15 min
+
+Ouvrez les vues Finance/rapport et identifiez les indicateurs Snowflake fournis dans la fiche. Dans Fabric, ouvrez le rapport ou le modèle de self-service préparé à partir de SharePoint. Le contenu SharePoint peut être un document ou une liste de référence, une saisie métier ou une autre donnée de self-service : **ne supposez pas sa forme** avant l’ouverture de la fiche. Repérez le propriétaire, la date et les permissions effectives.
+
+## 2. Interroger le domaine Finance dans Snowflake · 25 min
+
+Ouvrez la semantic view ou le Cortex Agent Finance préparé. Demandez l’indicateur de la fiche pour la même période et le même périmètre. Vérifiez le rôle, l’entrepôt, la source et le SQL Analyst. Comparez au résultat SQL de référence ; mentionnez devise, unités, agrégation et éventuelles périodes partielles. Si l’organisateur a fourni seulement le snapshot CrossLab, indiquez qu’il est synthétique : l’analyse ne devient pas automatiquement une réponse sur les comptes Finance réels.
+
+## 3. Explorer le self-service Fabric/SharePoint · 20 min
+
+Avec les accès approuvés, ouvrez le rapport ou le Data Agent self-service. Confirmez que les résultats proviennent de la sortie Fabric préparée et que le site/liste source correspond à la fiche. Ne parcourez que l’allowlist autorisée. Un refus est à signaler au propriétaire M365, pas à contourner en changeant d’identité, en élargissant la connexion ou en ajoutant un fichier au kit.
+
+## 4. Réunir les réponses, uniquement si le pont est préparé · 20 min
+
+Demandez séparément l’indicateur Finance à Cortex et le contexte self-service à l’agent Fabric. Si un orchestrateur approuvé existe, envoyez ensuite la question combinée et vérifiez sa trace, la source utilisée par chaque agent, la période et les rôles. Si une jointure est requise, demandez si une allowlist Finance a été mirrorée dans Fabric ou si la table self-service a été publiée à Snowflake via OneLake/Iceberg. Sans pont observé et testé, les deux réponses restent séparées : aucune jointure n’est prouvée.
+
+## 5. Restituer · 10 min
+
+Présentez une réponse Finance issue de Snowflake, une réponse self-service issue de Fabric/SharePoint, puis la trace d’orchestration éventuelle. Distinguez système maître, copie/miroir, snapshot de démonstration et contenu self-service. Documentez les étapes manquantes comme « non testées ».
 
 # Matrice de dépannage
 

@@ -12,10 +12,13 @@ Chaque archive contient une fiche d’atelier, un guide opérateur, un parcours 
 ## Guides de fonctionnement et d’usage
 
 - [Préparation opérateur](docs/preparation-snowflake.md) : responsabilités, installation des données natives, vérification Cortex et contrôles distincts Iceberg/MCP.
-- [Parcours participant](docs/participant.md) : deux parcours chronométrés de 90 minutes, **Retail** et **Industry/Refinery**.
-- [Fonctionnement du scénario Industry](docs/scenario-industry.md) · [Fonctionnement du scénario Retail](docs/scenario-retail.md) : sources, sens de circulation, modèle de données et contrôles de chaque frontière.
+- [Parcours participant](docs/participant.md) : trois parcours de 90 minutes, **Retail**, **Industry/Refinery** et **Finance**.
+- [Fonctionnement du scénario Industry](docs/scenario-industry.md) · [Finance](docs/scenario-finance.md) · [Retail](docs/scenario-retail.md) : placement des données, flux bidirectionnels cibles, agents et contrôles de chaque frontière.
 - Le scénario Retail correspond au lab Retail existant et utilise ses propres scripts, assets RTI, tables, miroir et routeur Foundry. Il est décrit dans le [guide Retail officiel](https://marc-hadjeje.github.io/lab-snowflake/participant.html) ; il n’est pas contenu dans les deux ZIP de ce dépôt.
-- Le kit Industry est l’instantané synthétique CrossLab. Ses références OneLake/MCP pointent sur le workspace group 01 indiqué dans la fiche ; le guide met en évidence les différences avec le parcours Retail et les limites de portée.
+- Architecture cible demandée : **Industry** est principalement Fabric avec CRM Snowflake ; **Finance** est principalement Snowflake avec le self-service Fabric (dont SharePoint). Les propriétaires doivent confirmer systèmes maîtres, clés de rapprochement, classification et flux autorisés.
+- Les kits Finance/Industry sont des snapshots synthétiques pour tester Snowflake, pas les data products métier complets. Les références OneLake/MCP pointent sur le workspace group 01 indiqué dans la fiche ; les liens des autres groupes demandent un scope explicite.
+
+L’alignement au cadre [Microsoft × Snowflake Retail](https://retail-simulator-swc-412553.azurewebsites.net/labs/Microsoft-Snowflake-Cross-Lab.html#cross-lab-environments) porte sur le mode opératoire : environnements par industrie, assets préprovisionnés, rôles participants, tests de connexions et agents spécialistes réunis seulement avec un orchestrateur approuvé. La distribution des données suit ensuite le domaine : **Industry → Fabric, CRM → Snowflake** ; **Finance → Snowflake, self-service/SharePoint → Fabric**. Ce sont les architectures métier fournies pour cadrage ; les archives seules ne prouvent ni le provisioning ni les ponts.
 
 ## Démarrage
 

@@ -9,6 +9,7 @@ class WorkshopDocsTests(unittest.TestCase):
     def test_scenario_distinctions_and_sources(self):
         retail = (ROOT / "docs/scenario-retail.md").read_text(encoding="utf-8")
         industry = (ROOT / "docs/scenario-industry.md").read_text(encoding="utf-8")
+        finance = (ROOT / "docs/scenario-finance.md").read_text(encoding="utf-8")
         participant = (ROOT / "docs/participant.md").read_text(encoding="utf-8")
         prep = (ROOT / "docs/preparation-snowflake.md").read_text(encoding="utf-8")
         self.assertIn("SALES_TARGET_RATE", retail)
@@ -16,9 +17,15 @@ class WorkshopDocsTests(unittest.TestCase):
         self.assertIn("Foundry", retail)
         self.assertIn("DemoShiftPerformance", industry)
         self.assertIn("P02-L03", industry)
-        self.assertIn("Snowflake lit Fabric via OneLake / Iceberg", industry)
+        self.assertIn("Snowflake lit les tables opérationnelles Fabric", industry)
+        self.assertIn("majorité des données opérationnelles Industry est dans Fabric", industry)
+        self.assertIn("CRM est dans Snowflake", industry)
+        self.assertIn("système maître Finance est Snowflake", finance)
+        self.assertIn("SharePoint", finance)
+        self.assertIn("ne contient pas les données SharePoint", finance)
         self.assertIn("Data Agent publié", participant)
-        self.assertIn("non testés", prep)
+        self.assertIn("SharePoint", participant)
+        self.assertIn("non testé", prep)
         self.assertIn("aucun", prep.lower())
 
     def test_both_archives_contain_both_scenario_runbooks(self):
@@ -27,15 +34,23 @@ class WorkshopDocsTests(unittest.TestCase):
                 self.assertIsNone(archive.testzip())
                 entries = set(archive.namelist())
                 self.assertTrue({"preparation-snowflake.md", "participant.md",
-                                 "docs/scenario-retail.md", "docs/scenario-industry.md"} <= entries)
+                         "docs/scenario-retail.md", "docs/scenario-industry.md",
+                         "docs/scenario-finance.md"} <= entries)
                 participant = archive.read("participant.md").decode("utf-8")
                 self.assertTrue("archive Industry extraite" in participant
                                 or "CrossLab Industry Snowflake archive" in participant)
                 self.assertIn("Retail", participant)
-                for guide in ("preparation-snowflake.md", "participant.md", "docs/scenario-industry.md", "docs/scenario-retail.md"):
+                for guide in ("preparation-snowflake.md", "participant.md", "docs/scenario-industry.md",
+                              "docs/scenario-retail.md", "docs/scenario-finance.md"):
                     text = archive.read(guide).decode("utf-8")
                     self.assertNotIn("../kits/", text)
                     self.assertNotIn("../docs/", text)
+                prep = archive.read("preparation-snowflake.md").decode("utf-8")
+                industry = archive.read("docs/scenario-industry.md").decode("utf-8")
+                finance = archive.read("docs/scenario-finance.md").decode("utf-8")
+                self.assertIn("un environnement Snowflake dédiés par industrie", prep)
+                self.assertIn("CRM est dans Snowflake", industry)
+                self.assertIn("self-service est dans Fabric", finance)
 
 
 if __name__ == "__main__":

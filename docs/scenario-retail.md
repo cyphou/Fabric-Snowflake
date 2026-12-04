@@ -8,17 +8,23 @@ Ce scénario est la référence Retail existante, distincte du kit Industry de c
 flowchart LR
     SIM[Simulateur Retail] --> EV[Fabric Eventstream]
     EV --> EH[Eventhouse / RetailOperations]
-    EH --> D[Dashboard RTI et Data Agent live]
+    EH --> D[Dashboard RTI]
+    EH --> LIVE[Data Agent Fabric live]
     EH --> SH[OneLake shortcut / RetailReference]
     SH --> SREAD[Snowflake : Iceberg lecture seule]
     SN[Snowflake natif : SALES_TARGET_RATE + DIM_PRODUCT] --> MIRROR[Fabric Mirrored database]
-    MIRROR --> AG[Data Agent Fabric live + objectifs]
-    PBI[Rapport Power BI agrégé préparé] --> FR[Agent Fabric de pilotage]
+    MIRROR --> AG[Data Agent Fabric RTI + objectifs]
+    PBI[Rapport agrégé Power BI préparé] --> SEM[Modèle sémantique agrégé]
+    SEM --> FR[Agent Fabric de pilotage]
     CX[Agent Cortex Snowflake détaillé] --> F[Routeur Foundry préparé]
     FR --> F
+    LIVE --> F
+    AG --> F
 ```
 
-Les flèches représentent des frontières fonctionnelles ; elles ne sont pas toutes actives par le seul fait de lire ce document. Le miroir transporte les **deux tables d’objectif** de Snowflake vers Fabric ; le chemin OneLake permet à Snowflake de lire les **tables d’événements Fabric** sans les recopier. Ces deux directions ne doivent pas être confondues.
+Le track Retail de référence présente Fabric comme l’environnement de départ : Eventstream, Eventhouse, dashboards, modèle/rapport et agents publiés. Snowflake apporte le contexte synthétique des campagnes/objectifs ainsi que le Cortex détaillé. Les équipes construisent et testent les ponts dans les deux sens : miroir des deux tables d’objectifs vers Fabric, et lecture Snowflake des tables sélectionnées du Lakehouse via OneLake. Le scénario agrégé utilise un **agent Fabric distinct** du Data Agent RTI ; le routeur Foundry peut faire appel aux spécialistes selon la question.
+
+Ces flèches représentent l’architecture de la référence et les opérations décrites par le lab. Pour un atelier donné, le participant doit confirmer la connexion du groupe et son statut dans la fiche ; le schéma n’est pas à lui seul une preuve de déploiement.
 
 ## Sources et question métier
 

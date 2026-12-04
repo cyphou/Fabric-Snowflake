@@ -2,14 +2,21 @@
 
 **À exécuter avant l’atelier.** Ce dépôt regroupe deux parcours distincts, qui suivent le même principe que le [guide de préparation Retail](https://marc-hadjeje.github.io/lab-snowflake/preparation-snowflake.html) : réserver les ressources, charger et vérifier une source, préparer l’agent, puis valider séparément chaque connexion externe. Ne présentez jamais une étape documentée comme une étape déployée.
 
+## Alignement avec le cadre Microsoft × Snowflake
+
+Le [Track Retail de référence](https://retail-simulator-swc-412553.azurewebsites.net/labs/Microsoft-Snowflake-Cross-Lab.html#cross-lab-environments) définit le mode opératoire commun : **un environnement Fabric et un environnement Snowflake dédiés par industrie**, les assets Microsoft déjà préparés, les données/warehouse et agents préparés côté Snowflake, des comptes/roles participants limités, et des connexions testées avec les identités qui travailleront dans l’atelier. Les SE guident la lecture croisée ; ils n’ouvrent pas des droits larges en séance.
+
+Le scénario Retail donne l’exemple opérationnel. L’architecture se spécialise ensuite selon le système maître du métier : Industry garde les données opérationnelles dans Fabric et utilise Snowflake pour CRM ; Finance garde le domaine Finance dans Snowflake et utilise Fabric pour le self-service (dont SharePoint). Pour chaque spécialité, les agents doivent répondre seuls avant d’être réunis par un orchestrateur approuvé. Le miroir, OneLake/Iceberg et MCP sont des ponts différents, ajoutés seulement si le cas d’usage les exige et vérifiés séparément.
+
 ## Choisir le scénario
 
 | Parcours | Kit / source | But | État attendu avant l’atelier |
 | --- | --- | --- | --- |
-| Industry (Refinery) | Archive [`CrossLab-Industry-Snowflake.zip`](../kits/CrossLab-Industry-Snowflake.zip) | Comparer le plan de production à la production bonne ; examiner une ligne et ses shifts. | Instantané synthétique natif préparé dans Snowflake. OneLake Iceberg et Data Agent MCP sont des contrôles séparés, validés ou marqués non testés. |
+| Industry (Refinery) | Archive [`CrossLab-Industry-Snowflake.zip`](../kits/CrossLab-Industry-Snowflake.zip) | Données opérationnelles principalement Fabric ; CRM Snowflake pour le contexte client. | Fabric est maître opérationnel ; CRM et clé de rapprochement à confirmer. Le ZIP Snowflake sert à répéter le KPI synthétique, il ne contient pas CRM. |
+| Finance | Archive [`CrossLab-Finance-Snowflake.zip`](../kits/CrossLab-Finance-Snowflake.zip) | Finance principalement Snowflake ; self-service Fabric, dont contenus SharePoint préparés. | Snowflake est maître Finance ; source, connexion et permission SharePoint/Fabric à tester. Le ZIP est un petit snapshot synthétique, pas les données Finance réelles. |
 | Retail | Kit et assets décrits par le [guide Retail officiel](https://marc-hadjeje.github.io/lab-snowflake/preparation-snowflake.html) | Observer les ventes RTI dans Fabric, apporter les objectifs Snowflake par mirroring, puis comparer les résultats et suivre les transactions. | Utiliser l’environnement et les scripts Retail dédiés ; ils ne sont pas inclus dans le ZIP Industry. Assets, accès, rapports et routeur Foundry doivent être contrôlés avant la session. |
 
-Le ZIP Finance reste disponible pour l’autre exercice : [`CrossLab-Finance-Snowflake.zip`](../kits/CrossLab-Finance-Snowflake.zip). Finance n’est pas le parcours Retail : il n’y a ni simulateur de tickets, ni miroir d’objectifs Retail.
+Le [scénario Industry](scenario-industry.md) et le [scénario Finance](scenario-finance.md) décrivent les architectures métier cibles. Le [scénario Retail](scenario-retail.md) est le modèle de fonctionnement du programme croisé. Finance n’est pas le parcours Retail : il n’y a ni simulateur de tickets, ni miroir d’objectifs Retail.
 
 ## 1. Contrôles communs de sécurité et de compte
 
@@ -24,9 +31,11 @@ Séparez au minimum :
 
 Ne réutilisez pas une base, un warehouse, un stage ou un nom d’objet existant sans en faire vérifier l’owner et la destination. Si un nom est déjà occupé, arrêtez-vous : pas de `OR REPLACE`, de suppression, de `FORCE=TRUE`, de changement de rôle de sécurité ni d’écrasement pour contourner le conflit.
 
-## 2. Parcours Industry — préparer le kit natif
+## 2. Parcours Industry — préparer l’échantillon natif
 
 Téléchargez et extrayez le ZIP Industry. La fiche de l’archive indique le workspace Fabric de référence, l’ID du Lakehouse et de l’agent, la base Snowflake, le warehouse et les attendus. Les références du kit sont group 01 ; ne réutilisez pas les IDs pour un autre groupe.
+
+Dans l’architecture métier, la majorité des données opérationnelles reste dans Fabric et CRM reste dans Snowflake. Le ZIP ne provisionne aucun objet CRM : il contient uniquement un instantané synthétique de `DemoShiftPerformance` et ses dimensions. Il sert à répéter le calcul et Cortex côté Snowflake, pas à déplacer le système maître production ni à prétendre que le CRM est intégré.
 
 Exécutez les scripts dans cet ordre, en examinant le résultat après chaque étape :
 
@@ -45,11 +54,18 @@ Le kit Retail est distinct des archives CrossLab. Suivez le [guide organisateur 
 
 Avant l’exercice Cortex, préparer/tester les semantic views natives, le Cortex Agent de référence et ses outils Analyst selon les scripts `08_prepare_cortex_native.sql`, `09_create_cortex_agent.sql` et `10_validate_cortex_preparation.sql` du dépôt Retail. Faire le test sous le rôle participant. Garder hors du périmètre les étapes RTI tant qu’elles n’ont pas été préparées. Pour le lab croisé, vérifier les assets Retail Live, le rapport agrégé, les trois raccourcis OneLake, la connexion de mirroring et le routeur Foundry en suivant la checklist officielle. Ce dépôt ne fournit pas ces ressources Retail.
 
-## 4. Connexions à tester séparément
+## 4. Parcours Finance — préparer l’échantillon et les flux self-service
+
+L’architecture cible Finance est Snowflake pour le domaine Finance, avec Fabric pour le self-service, notamment des contenus SharePoint autorisés. Le ZIP Finance est un snapshot synthétique `dbo.DemoOperatingSpend` ; il ne charge ni votre ledger Finance ni le site SharePoint. Avant un vrai atelier, le propriétaire Finance doit fournir les noms des tables/vues, métriques approuvées, dimensions d’accès, devises et période de référence. Le propriétaire M365 doit désigner le site, les listes/fichiers, les colonnes autorisées, la classification et l’identité de connexion SharePoint. Le modèle Fabric ne consomme que la sortie préparée/gouvernée, pas un site entier par défaut.
+
+Tester séparément : Cortex sur les vues Snowflake approuvées ; la connexion SharePoint avec l’identité participant et l’absence d’accès hors allowlist ; le dataset sémantique/Fabric Data Agent self-service ; le cas joint (miroir restreint Snowflake→Fabric ou lecture Snowflake de tables Fabric publiées) ; puis l’orchestration éventuelle des deux agents. Valider chaque flux et les chiffres avec les owners. Rien dans le ZIP ni dans le schéma ne crée ces droits ou connexions.
+
+## 5. Connexions à tester séparément
 
 ### Snowflake lit Fabric via OneLake / Iceberg
 
 - **Industry** : vérifier la conversion Delta→Iceberg, le fichier `.metadata.json` le plus récent, la casse et les types physiques des cinq tables ; générer les scripts de métadonnées depuis les cinq chemins réellement observés avec `prepare_iceberg.py`.
+- **Finance** : ne publier vers Snowflake que les tables SharePoint préparées dans Fabric, après contrôle de la classification et de la conversion Iceberg. Ne jamais connecter Snowflake directement à un site SharePoint par cette étape.
 - **Retail** : suivre la section « lire les ventes Fabric dans Snowflake » du [guide participant Retail](https://marc-hadjeje.github.io/lab-snowflake/participant.html). Confirmer dans Fabric les trois raccourcis `snowflake_live/RetailEvents`, `RetailCatalog` et `RetailStock`, puis utiliser le volume, le catalogue et les noms Iceberg exacts du compte préparé. Ne transposez pas les scripts CrossLab.
 - Pour les deux domaines : Snowflake doit être sur Azure et la politique réseau doit autoriser l’accès public à OneLake. Snowflake n’accède pas aux workspaces protégés par Private Link par ce chemin. L’administrateur Fabric vérifie ses réglages tenant, les IDs, le consentement, le bon workspace, les autorisations minimales et les logs de conversion. `ALLOW_WRITES = FALSE` ne remplace pas l’autorisation OneLake. Exiger une requête de lecture réussie et une comparaison métier à la référence Fabric ; sinon inscrire « non validé ».
 
@@ -59,7 +75,7 @@ Vérifier que l’agent est publié, obtenir son URL depuis **Settings → Model
 
 L’option Snowflake Cortex vers le Data Agent Fabric est un **connecteur pilote distinct**, pas une connexion OneLake. Le template `12_fabric_mcp_connector.sql.template` est désactivé et ne prouve pas l’interopérabilité OAuth. Le tester seulement avec l’approbation des deux administrateurs, une app Entra, callbacks et scopes validés, un agent pilote distinct et un chemin de traitement des réponses approuvé. Ne modifiez pas l’agent publié existant pour ce test.
 
-## 5. Checklist de remise
+## 6. Checklist de remise
 
 - [ ] Fiche avec environnement, role, warehouse, noms, propriétaires et liens testés.
 - [ ] Tables natives chargées et cardinalités validées sous identité prévue.
