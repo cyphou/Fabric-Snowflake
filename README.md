@@ -9,6 +9,14 @@ Deux kits prêts à préparer un atelier Fabric × Snowflake sur les scénarios 
 
 Chaque archive contient une fiche d’atelier, un guide opérateur, un parcours participant, cinq CSV synthétiques, les scripts SQL d’installation/chargement/contrôle, un modèle sémantique en étoile, un agent Snowflake Cortex natif et des modèles optionnels pour OneLake/Iceberg et MCP.
 
+## Guides de fonctionnement et d’usage
+
+- [Préparation opérateur](docs/preparation-snowflake.md) : responsabilités, installation des données natives, vérification Cortex et contrôles distincts Iceberg/MCP.
+- [Parcours participant](docs/participant.md) : deux parcours chronométrés de 90 minutes, **Retail** et **Industry/Refinery**.
+- [Fonctionnement du scénario Industry](docs/scenario-industry.md) · [Fonctionnement du scénario Retail](docs/scenario-retail.md) : sources, sens de circulation, modèle de données et contrôles de chaque frontière.
+- Le scénario Retail correspond au lab Retail existant et utilise ses propres scripts, assets RTI, tables, miroir et routeur Foundry. Il est décrit dans le [guide Retail officiel](https://marc-hadjeje.github.io/lab-snowflake/participant.html) ; il n’est pas contenu dans les deux ZIP de ce dépôt.
+- Le kit Industry est l’instantané synthétique CrossLab. Ses références OneLake/MCP pointent sur le workspace group 01 indiqué dans la fiche ; le guide met en évidence les différences avec le parcours Retail et les limites de portée.
+
 ## Démarrage
 
 1. Télécharger **une seule** archive, correspondant au domaine du groupe.
