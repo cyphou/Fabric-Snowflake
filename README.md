@@ -11,7 +11,7 @@ Chaque archive contient une fiche d’atelier, un guide opérateur, un parcours 
 
 ## Guides de fonctionnement et d’usage
 
-- [Présentation en ligne — slides interactives](https://cyphou.github.io/Fabric-Snowflake/docs/use-cases-slides.html) · [source HTML](docs/use-cases-slides.html) : cadre Retail de référence, puis architectures cibles Industry et Finance. Flèches/Page Up/Page Down pour avancer, `F` pour plein écran et `P` pour imprimer en PDF.
+- [Présentation en ligne — slides interactives](https://cyphou.github.io/Fabric-Snowflake/docs/use-cases-slides.html) · [source HTML](docs/use-cases-slides.html) : cadre et bandeau de marque inspirés du deck Retail, avec logos officiels Microsoft Fabric et Snowflake hébergés localement ([sources et crédits](docs/assets/README.md)). Flèches/Page Up/Page Down pour avancer, `F` pour plein écran et `P` pour imprimer en PDF.
 - [Préparation opérateur](docs/preparation-snowflake.md) : responsabilités, installation des données natives, vérification Cortex et contrôles distincts Iceberg/MCP.
 - [Parcours participant](docs/participant.md) : trois parcours de 90 minutes, **Retail**, **Industry/Refinery** et **Finance**.
 - [Fonctionnement du scénario Industry](docs/scenario-industry.md) · [Finance](docs/scenario-finance.md) · [Retail](docs/scenario-retail.md) : placement des données, flux bidirectionnels cibles, agents et contrôles de chaque frontière.
