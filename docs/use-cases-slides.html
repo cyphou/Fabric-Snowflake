@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Présentation Microsoft Fabric × Snowflake : architecture de référence Retail et cas d’usage Industry et Finance.">
+  <title>Microsoft × Snowflake — Cas d’usage</title>
+  <style>
+    :root{font-family:Inter,Segoe UI,Arial,sans-serif;color-scheme:dark;--bg:#08111f;--panel:#101d2e;--panel2:#14253a;--ink:#f3f7fc;--muted:#aec0d4;--line:#29415c;--fabric:#22c7a6;--snow:#57a9ff;--gold:#ffcc70;--bad:#ff8c85;--shadow:0 24px 70px #0005}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 0%,#142a43 0,transparent 42%),var(--bg);color:var(--ink);min-height:100vh}a{color:inherit}button,select{font:inherit;color:inherit}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .deck{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}.top{height:68px;padding:0 clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#08111fce;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}.brand{display:flex;gap:12px;align-items:center;text-decoration:none}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--fabric),var(--snow));color:#08111f;font-weight:900}.brand b{letter-spacing:.08em;font-size:13px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}.tools{display:flex;gap:8px;align-items:center}.tools button,.tools select,.foot button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}.tools button:hover,.foot button:hover{border-color:var(--fabric)}.tools select{max-width:min(38vw,290px);font-size:13px}
+    main{display:grid;place-items:center;padding:clamp(16px,4vw,52px)}.slide{width:min(1200px,100%);height:min(690px,calc(100vh - 155px));min-height:430px;padding:clamp(25px,5vw,68px);border:1px solid #ffffff14;border-radius:26px;background:linear-gradient(150deg,#122238f2,#0e1929f5 65%);box-shadow:var(--shadow);position:relative;overflow-y:auto;overflow-x:hidden;display:none;align-content:center;gap:24px}.slide.active{display:grid;animation:arrive .32s ease-out}.slide:before{content:"";position:absolute;inset:auto -12% -40% auto;width:40%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1e9b9b21,transparent 68%);pointer-events:none}@keyframes arrive{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .eyebrow{color:var(--fabric);font-weight:800;text-transform:uppercase;letter-spacing:.18em;font-size:12px}.slide h1,.slide h2{margin:0;line-height:1.04;letter-spacing:-.04em}.slide h1{font-size:clamp(42px,8vw,88px);max-width:950px}.slide h2{font-size:clamp(32px,5vw,58px)}.subtitle{font-size:clamp(18px,2.4vw,26px);color:var(--muted);line-height:1.45;max-width:900px;margin:0}.lede{font-size:20px;line-height:1.5;color:var(--muted);max-width:900px}.small{font-size:13px;color:var(--muted);line-height:1.5}.tag{display:inline-flex;align-items:center;gap:8px;color:var(--muted);background:#ffffff08;border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}.accent{color:var(--fabric)}.accent2{color:var(--snow)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:21px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,#ffffff0c,#ffffff04);min-height:136px;display:grid;align-content:start;gap:10px}.card h3{margin:0;font-size:19px}.card p{margin:0;color:var(--muted);line-height:1.5}.label{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:800}.icon{font-size:24px;color:var(--fabric)}
+    .quote{font-size:clamp(24px,4.4vw,48px);font-weight:700;line-height:1.22;border-left:4px solid var(--fabric);padding:4px 0 4px 24px;max-width:930px}.notice{padding:15px 18px;border-radius:14px;border:1px solid #ffcc7045;background:#ffcc7010;color:#ffe4ad;line-height:1.5}.notice.ok{border-color:#22c7a64d;background:#22c7a60c;color:#baf8e9}
+    .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}.flow.three{grid-template-columns:repeat(3,minmax(0,1fr))}.node{position:relative;padding:17px 14px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);min-height:112px;display:grid;align-content:start;gap:9px}.node:not(:last-child):after{content:"→";position:absolute;right:-14px;top:38%;z-index:1;color:var(--gold);font-size:21px;font-weight:900}.node strong{font-size:15px}.node span{font-size:12px;color:var(--muted);line-height:1.4}.node.fabric{border-top:3px solid var(--fabric)}.node.snow{border-top:3px solid var(--snow)}.node.warn{border-top:3px dashed var(--gold)}
+    .bridge-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bridge{padding:22px;border-radius:18px;border:1px solid var(--line);background:#ffffff08}.bridge h3{margin:0 0 10px}.bridge .arrow{color:var(--gold);font-size:20px;font-weight:900}.bridge p{color:var(--muted);line-height:1.5;margin:8px 0}
+    .footer{position:absolute;left:clamp(25px,5vw,68px);right:clamp(25px,5vw,68px);bottom:18px;display:flex;justify-content:space-between;color:#91a7be;font-size:11px;letter-spacing:.06em}.slide{padding-bottom:72px}.foot{height:72px;padding:0 clamp(16px,4vw,56px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;border-top:1px solid #ffffff12;color:var(--muted);font-size:13px}.progress{height:4px;background:#ffffff16;border-radius:9px;overflow:hidden;width:min(240px,32vw)}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fabric),var(--snow));transition:width .25s}.foot .right{justify-self:end;display:flex;gap:8px}.foot button{padding:8px 13px}.source{font-size:12px;color:var(--muted)}
+    body.light{color-scheme:light;--bg:#edf3f7;--panel:#fff;--panel2:#f6fafc;--ink:#102034;--muted:#51677d;--line:#cbd9e5;--shadow:0 20px 55px #18334c18;background:radial-gradient(ellipse at 18% 0%,#d7f0ed 0,transparent 42%),var(--bg)}body.light .top{background:#edf3f7df}.light .slide{background:linear-gradient(150deg,#fff,#f8fbfd 70%);border-color:#dbe5ed}.light .node{background:#f5f9fc}.light .card,.light .bridge{background:#ffffffba}.light .tag{background:#ffffff}
+    @media(max-width:760px){.top{height:58px}.brand small{font-size:8px}.slide{height:calc(100vh - 145px);min-height:440px;border-radius:18px;padding:26px 22px 72px}.grid,.grid.two,.bridge-grid{grid-template-columns:1fr}.grid{gap:9px}.card{min-height:0;padding:16px}.flow,.flow.three{grid-template-columns:1fr}.node{min-height:0}.node:not(:last-child):after{content:"↓";right:14px;top:auto;bottom:-17px}.tools select{width:130px}.foot{grid-template-columns:auto 1fr auto;padding:0 14px}.foot .progress{justify-self:center}.footer{left:22px;right:22px}.source{display:none}}
+    @media print{body{background:#fff;color:#111}.top,.foot{display:none}main{display:block;padding:0}.slide,.slide.active{display:grid!important;width:100%;height:100vh;min-height:100vh;border:0;border-radius:0;box-shadow:none;background:#fff;color:#111;page-break-after:always;padding:10vh 8vw}.slide:before{display:none}.card,.bridge,.node{background:#f6fafc;border-color:#ccd5dc}.card p,.node span,.bridge p,.subtitle,.lede,.small{color:#34495e}.footer{color:#64748b}a{text-decoration:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="top">
+      <a class="brand" href="#slide-1" aria-label="Retour à la première slide"><span class="mark">×</span><span><b>MICROSOFT × SNOWFLAKE</b><small>DATA BOTH WAYS · AGENTS TOGETHER</small></span></a>
+      <div class="tools"><select id="toc" aria-label="Sommaire des slides"></select><button id="theme" type="button" aria-label="Basculer le thème">◐</button></div>
+    </header>
+    <main id="slides">
+      <section class="slide" data-title="Data both ways. Agents together." aria-label="Slide 1">
+        <p class="eyebrow">Cross-platform use cases · proposition d’architecture</p>
+        <h1>Data both ways.<br><span class="accent">Agents together.</span></h1>
+        <p class="subtitle">Un socle de données par industrie. Les bonnes données au bon endroit. Des agents spécialistes qui coopèrent.</p>
+        <div class="grid three"><article class="card"><span class="icon">◈</span><h3>Retail</h3><p>Fabric live + contexte objectifs et CRM dans Snowflake.</p></article><article class="card"><span class="icon">⚙</span><h3>Industry</h3><p>Opérations Fabric + CRM Snowflake.</p></article><article class="card"><span class="icon">▤</span><h3>Finance</h3><p>Finance Snowflake + self-service Fabric/SharePoint.</p></article></div>
+        <div class="notice">Architecture proposée à valider avec les propriétaires de données. Les kits CrossLab sont des démos synthétiques ; ils ne prouvent pas le provisioning des connexions métier.</div>
+        <div class="footer"><span>TRACK 1 · RETAIL + INDUSTRY + FINANCE</span><span>04 DÉCEMBRE 2026</span></div>
+      </section>
+      <section class="slide" data-title="Une équipe mixte. Une réponse commune." aria-label="Slide 2">
+        <p class="eyebrow">La mission</p><h2>Une question métier.<br>Deux spécialistes. Une réponse vérifiable.</h2>
+        <p class="quote">« Qu’est-ce que les données de mon domaine montrent, quel contexte manque, et que pouvons-nous conclure sans inventer ? »</p>
+        <div class="grid three"><article class="card"><span class="label">Fabric</span><h3>Signal et self-service</h3><p>Opérations Industry, contenu SharePoint Finance ou ventes Retail selon le scénario.</p></article><article class="card"><span class="label">Snowflake</span><h3>Contexte gouverné</h3><p>CRM Industry, données Finance ou objectifs/historique Retail, selon le système maître.</p></article><article class="card"><span class="label">Orchestration</span><h3>Coopération traçable</h3><p>Chaque spécialiste répond dans son périmètre ; l’orchestrateur garde la trace des appels.</p></article></div>
+        <div class="footer"><span>MISSION COMMUNE</span><span>02 / 14</span></div>
+      </section>
+      <section class="slide" data-title="La même architecture, couche par couche." aria-label="Slide 3">
+        <p class="eyebrow">Architecture de référence</p><h2>Le système maître dépend du domaine.</h2>
+        <div class="grid three"><article class="card"><span class="label">01 · Détecter</span><h3>Fabric</h3><p>Lakehouse/OneLake, pipelines, modèles, rapports et Data Agents du domaine Fabric.</p></article><article class="card"><span class="label">02 · Croiser</span><h3>Ponts ciblés</h3><p>Mirroring d’une allowlist Snowflake→Fabric ; lecture de tables Fabric publiées depuis Snowflake via OneLake/Iceberg.</p></article><article class="card"><span class="label">03 · Expliquer</span><h3>Agents réunis</h3><p>Data Agent et Cortex Agent autonomes ; hôte commun approuvé pour les questions mixtes.</p></article></div>
+        <div class="notice">Pont de données ≠ endpoint MCP. Un pont expose des tables ; MCP expose des outils d’agent. Testez et documentez chacun séparément.</div>
+        <div class="footer"><span>RÉUTILISER LES ASSETS EXISTANTS</span><span>03 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Formats ouverts. Protocoles ouverts." aria-label="Slide 4">
+        <p class="eyebrow">Interopérabilité</p><h2>Des standards. Des contrôles. Pas de magie.</h2>
+        <div class="grid two"><article class="card"><span class="label">Données</span><h3>OneLake / Iceberg</h3><p>Snowflake lit des tables Delta Fabric via les métadonnées Iceberg virtualisées et des chemins confirmés. Contrôler identité, conversion, version, réseau et fraîcheur.</p></article><article class="card"><span class="label">Agents</span><h3>MCP / OAuth approuvé</h3><p>Un client découvre les tools puis appelle l’agent publié. Garder OAuth, scopes, rôle, région et sortie de données sous gouvernance.</p></article></div>
+        <p class="small">Retail donne le mode opératoire de référence. L’éligibilité de capacité, le support OAuth du provider et chaque endpoint doivent être revérifiés dans l’environnement cible.</p>
+        <div class="footer"><span>INTEROPÉRABILITÉ À PROUVER</span><span>04 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Deux ponts distincts. Un même scénario." aria-label="Slide 5">
+        <p class="eyebrow">Data both ways</p><h2>Choisir la direction selon la question.</h2>
+        <div class="bridge-grid"><article class="bridge"><span class="label">Snowflake → Fabric</span><h3>Mirroring ciblé</h3><p class="arrow">CRM / objectifs → miroir autorisé</p><p>Le Data Agent ou le modèle Fabric peut joindre une allowlist à ses sources locales. Vérifier la réplication table par table.</p></article><article class="bridge"><span class="label">Fabric → Snowflake</span><h3>Lecture OneLake/Iceberg</h3><p class="arrow">Tables préparées → Snowflake read-only</p><p>Les données restent dans OneLake. La conversion et la dernière métadonnée doivent être validées avant les agrégats.</p></article></div>
+        <div class="notice">Ne répliquez pas toute une base CRM/Finance. Les accès par objet, les bornes, la résidence et la classification décident du périmètre.</div>
+        <div class="footer"><span>MINIMUM NÉCESSAIRE</span><span>05 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Changer une couche, garder le reste." aria-label="Slide 6">
+        <p class="eyebrow">Swap · mix and match</p><h2>Le même mode opératoire.<br>Un autre placement des données.</h2>
+        <div class="grid three"><article class="card"><span class="label">Retail · référence</span><h3>Fabric live ↔ Snowflake contexte</h3><p>Eventhouse/RTI ; objectifs Snowflake mirrorés ; Snowflake lit les ventes via OneLake ; agents distincts.</p></article><article class="card"><span class="label">Industry · cible</span><h3>Fabric opérations ↔ Snowflake CRM</h3><p>La production reste dans Fabric ; CRM reste dans Snowflake ; clé métier et tables à sélectionner avec les owners.</p></article><article class="card"><span class="label">Finance · cible</span><h3>Snowflake Finance ↔ Fabric self-service</h3><p>Finance reste dans Snowflake ; SharePoint alimente le self-service gouverné Fabric.</p></article></div>
+        <div class="footer"><span>CHANGER LES SOURCES · GARDER LES CONTRÔLES</span><span>06 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Choisissez une histoire. Le cadre reste le même." aria-label="Slide 7">
+        <p class="eyebrow">Trois use cases</p><h2>Un cadre commun.<br>Trois questions métiers.</h2>
+        <div class="grid three"><article class="card"><span class="label">Retail · existant</span><h3>Pourquoi Lille décroche ?</h3><p>Comparer ventes live, objectifs, historique et CRM ; distinguer agrégat et échantillon de tickets.</p></article><article class="card"><span class="label">Industry · proposé</span><h3>Quel contexte CRM éclaire l’écart opérationnel ?</h3><p>Fabric montre le signal de production ; Snowflake apporte uniquement le contexte CRM autorisé.</p></article><article class="card"><span class="label">Finance · proposé</span><h3>Que dit le chiffre Finance, et quel contexte self-service le complète ?</h3><p>Snowflake calcule les indicateurs Finance ; Fabric sert les contenus SharePoint préparés.</p></article></div>
+        <div class="notice">Les questions Industry/Finance sont des formulations de cadrage ; les KPI, clés, période et critères de réponse restent à valider avec les métiers.</div>
+        <div class="footer"><span>DU SIGNAL À LA DÉCISION</span><span>07 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Deux environnements prêts pour les labs." aria-label="Slide 8">
+        <p class="eyebrow">Environnements et accès</p><h2>Préparer les deux côtés.<br>Tester avec les comptes participants.</h2>
+        <div class="grid two"><article class="card"><span class="label">Microsoft Fabric</span><h3>Un environnement par domaine</h3><p>Workspace, capacités/features, Lakehouse, modèles, rapports, agents et permissions préparés. Finance : valider aussi le périmètre SharePoint.</p></article><article class="card"><span class="label">Snowflake</span><h3>Compute, données et Cortex</h3><p>Warehouse borné, schémas/vues, Cortex Agents et rôles pour le même cas d’usage. CRM pour Industry ; domaine Finance pour Finance.</p></article></div>
+        <p class="small">Préprovisionner identité nominative, rôle, connexion et quota ; vérifier le parcours complet sous l’identité qui sera utilisée pendant l’atelier.</p>
+        <div class="footer"><span>ENVIRONNEMENTS PAR INDUSTRIE</span><span>08 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Retail · scénario de référence" aria-label="Slide 9">
+        <p class="eyebrow">Track de référence · Retail live</p><h2>Une promotion nationale.<br>Pourquoi Lille décroche ?</h2>
+        <p class="lede">La responsable constate un écart malgré une activité soutenue. Elle doit départager mix produit, objectifs, stocks et parcours avant de réallouer le budget.</p>
+        <div class="flow"><div class="node fabric"><strong>01 · Fabric voit</strong><span>Eventstream, Eventhouse, dashboard, Power BI et Data Agent publié.</span></div><div class="node warn"><strong>02 · Snowflake croise</strong><span>Lecture ventes OneLake/Iceberg et contexte natif.</span></div><div class="node snow"><strong>03 · Agents coopèrent</strong><span>Data Agent et Cortex reliés à l’hôte commun approuvé.</span></div></div>
+        <p class="small">Mode synthétique : promotion nationale −10 %, demande réduite sur SKU001/SKU004 à Lille. Accès, OneLake, Cortex et appels inter-agents sont à tester.</p>
+        <div class="footer"><span>RÉFÉRENCE DU MODE OPÉRATOIRE</span><span>09 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Industry · Fabric opérations + Snowflake CRM" aria-label="Slide 10">
+        <p class="eyebrow">Use case · Industry / Refinery</p><h2>Les opérations restent dans Fabric.<br>Le CRM reste dans Snowflake.</h2>
+        <div class="flow three"><div class="node fabric"><strong>Fabric · signal opérationnel</strong><span>Fait production, modèle étoile, rapport et agent opérationnel. Rester maître des mesures.</span></div><div class="node snow"><strong>Snowflake · contexte CRM</strong><span>Agent Cortex sur les seules entités CRM autorisées. Clé de rapprochement à valider.</span></div><div class="node warn"><strong>Coopération</strong><span>Miroir CRM ciblé vers Fabric ou lecture OneLake du fait, puis agents via orchestrateur approuvé.</span></div></div>
+        <div class="notice">Le kit Industry actuel ne contient pas CRM : son snapshot DemoShiftPerformance valide le calcul démo, pas l’intégration CRM ni les données opérationnelles réelles.</div>
+        <div class="footer"><span>ARCHITECTURE CIBLE · NON PROVISIONNÉE PAR LE ZIP</span><span>10 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Finance · Snowflake core + Fabric self-service" aria-label="Slide 11">
+        <p class="eyebrow">Use case · Finance</p><h2>La finance dans Snowflake.<br>Le self-service dans Fabric.</h2>
+        <div class="flow three"><div class="node snow"><strong>Snowflake · domaine Finance</strong><span>Sources et vues Finance, mesures approuvées, Cortex Analyst / Agent.</span></div><div class="node fabric"><strong>Fabric · self-service</strong><span>SharePoint connecté sous autorisation, contenu préparé, modèle/report et agent.</span></div><div class="node warn"><strong>Question croisée</strong><span>Deux spécialistes séparés ; pont ciblé ou orchestration, uniquement si prévu.</span></div></div>
+        <div class="notice">Le kit Finance actuel contient un exemple synthétique Spend ; il ne contient ni données Finance d’entreprise, ni SharePoint.</div>
+        <div class="footer"><span>ARCHITECTURE CIBLE · VALIDER SHAREPOINT ET LES MESURES</span><span>11 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Track 1 · coopération des agents" aria-label="Slide 12">
+        <p class="eyebrow">Agents together</p><h2>Chaque agent apporte une expertise.<br>L’orchestrateur coordonne, ne remplace pas.</h2>
+        <div class="flow three"><div class="node fabric"><strong>Data Agent Fabric</strong><span>Répond avec les sources Fabric autorisées et le modèle métier prévu.</span></div><div class="node snow"><strong>Cortex Agent Snowflake</strong><span>Répond avec ses semantic views, rôles et données CRM/Finance/objectifs.</span></div><div class="node warn"><strong>Hôte commun approuvé</strong><span>Choisit le spécialiste ; la trace permet d’inspecter outils, période et données renvoyées.</span></div></div>
+        <div class="notice">Un MCP endpoint, un miroir, une connexion SharePoint et un routeur d’agents sont des objets différents. Une architecture dessinée ne valide aucune connexion.</div>
+        <div class="footer"><span>LE MOINDRE PRIVILÈGE · TRACE DES DEUX APPELS</span><span>12 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Démonstration et preuves" aria-label="Slide 13">
+        <p class="eyebrow">Démonstration · acceptance</p><h2>Montrez les preuves.<br>Pas seulement la réponse.</h2>
+        <div class="grid two"><article class="card"><h3>Data plane</h3><p>Compte/rôle · tables choisies · fraîcheur · requête SQL · résultat de référence · correspondance de période et d’unités.</p></article><article class="card"><h3>Agent plane</h3><p>Identité · outil découvert · source · trace des deux appels · réponse vérifiée · sortie sensible exclue.</p></article></div>
+        <p class="small">Retail : preuve du miroir 24/6, OneLake et trace multi-agent. Industry : production Fabric + CRM Snowflake, jointure autorisée. Finance : Snowflake Finance + self-service SharePoint préparé.</p>
+        <div class="footer"><span>CAPTURER LES REQUÊTES · MASQUER LES SECRETS</span><span>13 / 14</span></div>
+      </section>
+      <section class="slide" data-title="Le lab, pas à pas" aria-label="Slide 14">
+        <p class="eyebrow">Préparation commune</p><h2>Préparer. Tester. Comparer.<br>Restituer et distinguer l’inconnu.</h2>
+        <div class="flow"><div class="node"><strong>01 · Réserver</strong><span>Workspace, database, warehouse, rôles, owners.</span></div><div class="node"><strong>02 · Charger</strong><span>Vérifier le snapshot et les résultats métier.</span></div><div class="node"><strong>03 · Relier</strong><span>OneLake, miroir et SharePoint selon le cas.</span></div><div class="node"><strong>04 · Interroger</strong><span>Tester chaque agent, puis les appels combinés.</span></div><div class="node"><strong>05 · Restituer</strong><span>Tracer, comparer et signaler les limites.</span></div></div>
+        <div class="notice ok">Réutiliser les assets existants. N’ajouter ni données, ni grants, ni endpoint hors de l’allowlist approuvée.</div>
+        <p class="source">Référence Retail : <a href="https://retail-simulator-swc-412553.azurewebsites.net/labs/Microsoft-Snowflake-Cross-Lab.html">Microsoft × Snowflake | Data both ways. Agents together.</a></p>
+        <div class="footer"><span>ARCHITECTURES INDUSTRY / FINANCE À VALIDER PAR LES OWNERS</span><span>14 / 14</span></div>
+      </section>
+    </main>
+    <footer class="foot"><div id="counter">01 / 14</div><div class="progress" aria-label="Progression"><span id="bar"></span></div><div class="right"><button id="prev" type="button" aria-label="Slide précédente">←</button><button id="next" type="button" aria-label="Slide suivante">→</button></div></footer>
+  </div>
+  <script>
+    (()=>{const slides=[...document.querySelectorAll('.slide')],toc=document.querySelector('#toc'),counter=document.querySelector('#counter'),bar=document.querySelector('#bar');let index=0;
+      slides.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${s.dataset.title}`;toc.append(o)});
+      function show(n,hash=true){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===index);s.setAttribute('aria-hidden',i===index?'false':'true')});toc.value=index;counter.textContent=`${String(index+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;bar.style.width=`${(index+1)/slides.length*100}%`;document.title=`${slides[index].dataset.title} · Microsoft × Snowflake`;if(hash)history.replaceState(null,'',`#slide-${index+1}`)}
+      document.querySelector('#prev').onclick=()=>show(index-1);document.querySelector('#next').onclick=()=>show(index+1);toc.onchange=()=>show(Number(toc.value));document.querySelector('#theme').onclick=()=>document.body.classList.toggle('light');
+      addEventListener('hashchange',()=>{const n=Number(location.hash.match(/slide-(\d+)/)?.[1]);if(n)show(n-1,false)});
+      document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.()}else if(e.key.toLowerCase()==='p'){window.print()}});
+      const touch={x:0};document.addEventListener('touchstart',e=>touch.x=e.changedTouches[0].screenX,{passive:true});document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touch.x;if(Math.abs(dx)>70)show(index+(dx<0?1:-1))},{passive:true});
+      const initial=Number(location.hash.match(/slide-(\d+)/)?.[1]||1)-1;show(initial,false);
+    })();
+  </script>
+</body>
+</html>
