@@ -30,6 +30,7 @@ class WorkshopDocsTests(unittest.TestCase):
             self.assertIn("Fabric-official.svg", guide)
             self.assertIn("```mermaid", guide)
             self.assertNotIn("''", guide)
+            self.assertEqual(guide.count("```mermaid"), guide.count("```") // 2)
         self.assertIn("non testé", prep)
         self.assertIn("aucun", prep.lower())
 

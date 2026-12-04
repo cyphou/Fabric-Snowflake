@@ -50,7 +50,7 @@ Ce résultat valide le scénario de production synthétique CrossLab, pas une an
 
 1. Vérifier la fiche et le compte cible. Sous le rôle opérateur, lancer `00_create_warehouse.sql`, puis `01_setup.sql`. Le warehouse est XSMALL, suspendu à la création et à suspension automatique courte ; ce n’est pas un budget plafond.
 2. Téléverser les cinq CSV à la racine du stage. Utiliser l’interface de stage Snowsight ou regénérer le SQL local avec `prepare_upload.py`, puis Snowflake CLI. Confirmer les noms au `LIST`.
-3. Lancer `02_load.sql` et inspecter les cinq sorties `COPY INTO`. Puis exécuter `03_validate_native.sql` : effectifs, clés, orphelins et réponse exacte doivent concordant avec la fiche. Pas de rechargement forcé.
+3. Lancer `02_load.sql` et inspecter les cinq sorties `COPY INTO`. Puis exécuter `03_validate_native.sql` : effectifs, clés, orphelins et réponse exacte doivent concorder avec la fiche. Pas de rechargement forcé.
 4. Lancer `04_semantic_view.sql`, `05_cortex.sql` et valider avec `06_validate_cortex.sql` sous l’identité participant. Contrôler le SQL réellement exécuté par Cortex Analyst.
 
 ## Ponts possibles — à approuver et tester séparément
