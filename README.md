@@ -60,6 +60,14 @@ Les flèches représentent des flux proposés : **les pointillés/bridges et les
 
 L’alignement au cadre [Microsoft × Snowflake Retail](https://retail-simulator-swc-412553.azurewebsites.net/labs/Microsoft-Snowflake-Cross-Lab.html#cross-lab-environments) porte sur le mode opératoire : environnements par industrie, assets préprovisionnés, rôles participants, tests de connexions et agents spécialistes réunis seulement avec un orchestrateur approuvé. La distribution des données suit ensuite le domaine : **Industry → Fabric, CRM → Snowflake** ; **Finance → Snowflake, self-service/SharePoint → Fabric**. Ce sont les architectures métier fournies pour cadrage ; les archives seules ne prouvent ni le provisioning ni les ponts.
 
+### Utiliser la présentation
+
+- Sur ordinateur, utiliser les boutons ou les flèches/Page Up/Page Down hors du sommaire. Dans le sommaire, les touches conservent leur comportement natif ; Espace/Entrée activent normalement le bouton sélectionné. Les raccourcis du navigateur ne sont pas interceptés.
+- Sur mobile, le sommaire et le bouton de thème sont placés sous les logos. Les slides longues défilent verticalement depuis leur début ; les commandes précédente/suivante restent dans le bandeau inférieur.
+- Pour imprimer ou enregistrer en PDF, utiliser `P` hors d’un contrôle de saisie ou l’impression du navigateur. La mise en page prévoit **A4 paysage, une slide par page**, sans bandeaux de navigation ni conteneur tronquant le contenu.
+
+**Recette locale — 5 décembre 2026 :** huit tests passent. Les 14 slides ont été contrôlées à 320×568, 390×844, 768×1024, 1280×720, 1366×768 et 1440×900 : commandes accessibles, débuts de contenu non tronqués et aucun défilement nécessaire sur les résolutions de présentation testées. Le défilement des slides longues sur mobile est volontaire. Un export Edge avec profil isolé a produit 14 pages A4 paysage ; les contrôles clavier et les deux logos ont aussi été vérifiés. Cette recette porte sur la présentation, pas sur les connexions ou le provisioning Snowflake/Fabric.
+
 ## Démarrage
 
 1. Télécharger **une seule** archive, correspondant au domaine du groupe.
