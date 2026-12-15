@@ -25,9 +25,8 @@ def content_for_archive(path: str, archive: str) -> bytes:
     if path.startswith(("assets/", "docs/assets/")):
         return INJECT[path].read_bytes()
     text = INJECT[path].read_text(encoding="utf-8")
-    text = text.replace("(scenario-retail.md)", "(docs/scenario-retail.md)")
-    text = text.replace("(scenario-industry.md)", "(docs/scenario-industry.md)")
-    text = text.replace("(scenario-finance.md)", "(docs/scenario-finance.md)")
+    for scenario in ("retail", "industry", "finance"):
+        text = text.replace(f"(scenario-{scenario}.html)", f"(docs/scenario-{scenario}.md)")
     text = text.replace("[`CrossLab-Industry-Snowflake.zip`](../kits/CrossLab-Industry-Snowflake.zip)",
                         "the CrossLab Industry Snowflake archive")
     text = text.replace("[`CrossLab-Finance-Snowflake.zip`](../kits/CrossLab-Finance-Snowflake.zip)",

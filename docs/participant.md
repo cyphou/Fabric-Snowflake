@@ -1,4 +1,4 @@
-# Atelier participant — parcours Retail, Industry et Finance
+# Guide utilisateur — atelier participant Retail, Industry et Finance
 
 <p><img src="assets/Snowflake-official.png" alt="Snowflake" height="32"> &nbsp; <strong>+</strong> &nbsp; <img src="assets/Fabric-official.svg" alt="Microsoft Fabric" height="42"></p>
 
@@ -24,7 +24,7 @@ flowchart LR
 
 Ce scénario suit le lab Retail de référence. **Il suppose que le simulateur RTI, le kit Snowflake, les connexions, les raccourcis OneLake, le miroir et les agents ont été préparés par les organisateurs.** Si un élément manque, ne simulez pas le résultat avec les CSV statiques.
 
-Voir aussi [le schéma et les frontières du scénario Retail](scenario-retail.md).
+Voir aussi [le schéma et les frontières du scénario Retail](scenario-retail.html).
 
 ## 1. Observer les ventes et apporter les objectifs · 30 min
 
@@ -66,7 +66,7 @@ Montrez le dashboard live, les objectifs miroir, un événement Fabric vu dans S
 
 Utilisez l’archive [`CrossLab-Industry-Snowflake.zip`](../kits/CrossLab-Industry-Snowflake.zip) comme démonstration Snowflake. Dans l’architecture métier cible, la majorité des données opérationnelles est dans Fabric et le CRM est dans Snowflake. Le ZIP ne contient aucune table CRM. Son instantané de production est synthétique et couvre **le 23 novembre inclus au 30 novembre exclu 2026**. Il n’y a pas de simulateur RTI, de tickets Retail ni de miroir d’objectifs Retail dans ce kit.
 
-Voir aussi [le schéma et la préparation du scénario Industry](scenario-industry.md).
+Voir aussi [le schéma et la préparation du scénario Industry](scenario-industry.html).
 
 ## 1. Se repérer dans Fabric · 15 min
 
@@ -98,7 +98,7 @@ Montrez le même KPI dans Power BI, la référence native Snowflake, l’éventu
 
 Utilisez le ZIP [`CrossLab-Finance-Snowflake.zip`](../kits/CrossLab-Finance-Snowflake.zip) pour répéter les contrôles du warehouse, des données synthétiques, de la vue étoile et de Cortex. **Ce ZIP n’est pas le système Finance d’entreprise et ne contient pas les éléments SharePoint self-service.** Dans l’architecture cible, les données du domaine Finance sont gouvernées dans Snowflake ; le self-service est dans Fabric, notamment via une connexion SharePoint approuvée. Le groupe de l’atelier doit fournir une fiche avec le cas, la période, le workspace, les objets, les rôles et les connexions réellement testées.
 
-Voir aussi [l’architecture Finance](scenario-finance.md).
+Voir aussi [l’architecture Finance](scenario-finance.html).
 
 ## 1. Comprendre les deux domaines · 15 min
 

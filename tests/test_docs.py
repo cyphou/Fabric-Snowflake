@@ -16,6 +16,15 @@ spec.loader.exec_module(package_docs)
 
 
 class WorkshopDocsTests(unittest.TestCase):
+    def test_readme_prominently_links_the_rendered_user_guide(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        participant = (ROOT / "docs/participant.md").read_text(encoding="utf-8")
+        self.assertIn("## Guide utilisateur", readme)
+        self.assertLess(readme.index("## Guide utilisateur"), readme.index("## Kits"))
+        self.assertIn("https://cyphou.github.io/Fabric-Snowflake/docs/participant.html", readme)
+        self.assertIn("https://cyphou.github.io/Fabric-Snowflake/docs/preparation-snowflake.html", readme)
+        self.assertIn("# Guide utilisateur", participant)
+
     def test_scenario_distinctions_and_sources(self):
         retail = (ROOT / "docs/scenario-retail.md").read_text(encoding="utf-8")
         industry = (ROOT / "docs/scenario-industry.md").read_text(encoding="utf-8")
@@ -43,6 +52,9 @@ class WorkshopDocsTests(unittest.TestCase):
             self.assertEqual(guide.count("```mermaid"), guide.count("```") // 2)
         self.assertIn("non testé", prep)
         self.assertIn("aucun", prep.lower())
+        self.assertIn("scenario-industry.html", participant)
+        self.assertIn("scenario-finance.html", participant)
+        self.assertIn("scenario-retail.html", participant)
 
     def test_both_archives_contain_both_scenario_runbooks(self):
         for name in ("CrossLab-Finance-Snowflake.zip", "CrossLab-Industry-Snowflake.zip"):
@@ -55,6 +67,7 @@ class WorkshopDocsTests(unittest.TestCase):
                 self.assertTrue({"assets/Fabric-official.svg", "assets/Snowflake-official.png",
                                  "docs/assets/Fabric-official.svg", "docs/assets/Snowflake-official.png"} <= entries)
                 participant = archive.read("participant.md").decode("utf-8")
+                self.assertIn("# Guide utilisateur", participant)
                 self.assertTrue("archive Industry extraite" in participant
                                 or "CrossLab Industry Snowflake archive" in participant)
                 self.assertIn("Retail", participant)
@@ -78,6 +91,9 @@ class WorkshopDocsTests(unittest.TestCase):
                 self.assertIn('src="assets/Fabric-official.svg"', prep)
                 self.assertIn('src="assets/Fabric-official.svg"', participant)
                 self.assertIn('src="assets/Fabric-official.svg"', industry)
+                for scenario in ("scenario-retail.md", "scenario-industry.md", "scenario-finance.md"):
+                    with self.subTest(archive=name, scenario=scenario):
+                        self.assertIn(f"(docs/{scenario})", participant)
                 manifest = json.loads(archive.read("manifest.json"))
                 setup = archive.read("sql/01_setup.sql").decode("utf-8")
                 semantic_sql = archive.read("sql/04_semantic_view.sql").decode("utf-8")

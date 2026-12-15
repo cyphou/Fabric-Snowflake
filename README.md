@@ -8,6 +8,10 @@
 
 Deux kits prêts à préparer un atelier Fabric × Snowflake sur les scénarios synthétiques CrossLab : **un kit Finance** et **un kit Industry (Refinery)**. Le déroulé reprend la structure de la préparation Snowflake Retail et de son atelier participant de 90 minutes.
 
+## Guide utilisateur
+
+**Vous participez à l’atelier ?** Ouvrez le [guide utilisateur — parcours participant (90 min)](https://cyphou.github.io/Fabric-Snowflake/docs/participant.html). Il explique quoi ouvrir, dans quel ordre et comment comparer les résultats pour Retail, Industry et Finance. Pour préparer l’atelier, utilisez le [guide organisateur Snowflake](https://cyphou.github.io/Fabric-Snowflake/docs/preparation-snowflake.html).
+
 ## Kits
 
 - [`kits/CrossLab-Finance-Snowflake.zip`](kits/CrossLab-Finance-Snowflake.zip) — dépenses, budget/réalisé et analyse du dépassement.
@@ -51,9 +55,9 @@ Les flèches représentent des flux proposés : **les pointillés/bridges et les
 ## Guides de fonctionnement et d’usage
 
 - [Présentation en ligne — slides interactives](https://cyphou.github.io/Fabric-Snowflake/docs/use-cases-slides.html) · [source HTML](docs/use-cases-slides.html) : cadre et bandeau de marque inspirés du deck Retail, avec logos officiels Microsoft Fabric et Snowflake hébergés localement ([sources et crédits](docs/assets/README.md)). Flèches/Page Up/Page Down pour avancer, `F` pour plein écran et `P` pour imprimer en PDF.
-- [Préparation opérateur](docs/preparation-snowflake.md) : responsabilités, installation des données natives, vérification Cortex et contrôles distincts Iceberg/MCP.
-- [Parcours participant](docs/participant.md) : trois parcours de 90 minutes, **Retail**, **Industry/Refinery** et **Finance**.
-- [Fonctionnement du scénario Industry](docs/scenario-industry.md) · [Finance](docs/scenario-finance.md) · [Retail](docs/scenario-retail.md) : placement des données, flux bidirectionnels cibles, agents et contrôles de chaque frontière.
+- **Guide utilisateur** : [ouvrir le parcours participant (90 min)](https://cyphou.github.io/Fabric-Snowflake/docs/participant.html) · [source Markdown](https://github.com/cyphou/Fabric-Snowflake/blob/main/docs/participant.md). Trois parcours : **Retail**, **Industry/Refinery** et **Finance**.
+- **Guide organisateur** : [ouvrir la préparation Snowflake](https://cyphou.github.io/Fabric-Snowflake/docs/preparation-snowflake.html) · [source Markdown](https://github.com/cyphou/Fabric-Snowflake/blob/main/docs/preparation-snowflake.md) : responsabilités, installation des données natives, vérification Cortex et contrôles distincts Iceberg/MCP.
+- Fonctionnement des scénarios : [Industry](https://cyphou.github.io/Fabric-Snowflake/docs/scenario-industry.html) · [Finance](https://cyphou.github.io/Fabric-Snowflake/docs/scenario-finance.html) · [Retail](https://cyphou.github.io/Fabric-Snowflake/docs/scenario-retail.html) : placement des données, flux bidirectionnels cibles, agents et contrôles de chaque frontière.
 - Le scénario Retail correspond au lab Retail existant et utilise ses propres scripts, assets RTI, tables, miroir et routeur Foundry. Il est décrit dans le [guide Retail officiel](https://marc-hadjeje.github.io/lab-snowflake/participant.html) ; il n’est pas contenu dans les deux ZIP de ce dépôt.
 - Architecture cible demandée : **Industry** est principalement Fabric avec CRM Snowflake ; **Finance** est principalement Snowflake avec le self-service Fabric (dont SharePoint). Les propriétaires doivent confirmer systèmes maîtres, clés de rapprochement, classification et flux autorisés.
 - Les kits Finance/Industry sont des snapshots synthétiques pour tester Snowflake, pas les data products métier complets. Les références OneLake/MCP pointent sur le workspace group 01 indiqué dans la fiche ; les liens des autres groupes demandent un scope explicite.

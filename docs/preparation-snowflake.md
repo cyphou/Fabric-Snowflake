@@ -20,7 +20,7 @@ Le scénario Retail donne l’exemple opérationnel. L’architecture se spécia
 | Finance | Archive [`CrossLab-Finance-Snowflake.zip`](../kits/CrossLab-Finance-Snowflake.zip) | Finance principalement Snowflake ; self-service Fabric, dont contenus SharePoint préparés. | Snowflake est maître Finance ; source, connexion et permission SharePoint/Fabric à tester. Le ZIP est un petit snapshot synthétique, pas les données Finance réelles. |
 | Retail | Kit et assets décrits par le [guide Retail officiel](https://marc-hadjeje.github.io/lab-snowflake/preparation-snowflake.html) | Observer les ventes RTI dans Fabric, apporter les objectifs Snowflake par mirroring, puis comparer les résultats et suivre les transactions. | Utiliser l’environnement et les scripts Retail dédiés ; ils ne sont pas inclus dans le ZIP Industry. Assets, accès, rapports et routeur Foundry doivent être contrôlés avant la session. |
 
-Le [scénario Industry](scenario-industry.md) et le [scénario Finance](scenario-finance.md) décrivent les architectures métier cibles. Le [scénario Retail](scenario-retail.md) est le modèle de fonctionnement du programme croisé. Finance n’est pas le parcours Retail : il n’y a ni simulateur de tickets, ni miroir d’objectifs Retail.
+Le [scénario Industry](scenario-industry.html) et le [scénario Finance](scenario-finance.html) décrivent les architectures métier cibles. Le [scénario Retail](scenario-retail.html) est le modèle de fonctionnement du programme croisé. Finance n’est pas le parcours Retail : il n’y a ni simulateur de tickets, ni miroir d’objectifs Retail.
 
 ```mermaid
 flowchart LR
