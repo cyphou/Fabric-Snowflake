@@ -17,6 +17,34 @@ spec.loader.exec_module(package_docs)
 
 
 class WorkshopDocsTests(unittest.TestCase):
+    def test_cover_page_links_to_all_workshop_resources(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        for text in (
+            "Fabric × Snowflake — Ateliers Finance et Industry",
+            "docs/participant-finance.html",
+            "docs/participant-industry.html",
+            "https://marc-hadjeje.github.io/lab-snowflake/participant.html",
+            "kits/CrossLab-Finance-Snowflake.zip",
+            "kits/CrossLab-Industry-Snowflake.zip",
+            "docs/use-cases-slides.html",
+            "docs/preparation-snowflake.html",
+            "docs/scenario-finance.html",
+            "docs/scenario-industry.html",
+            "synthétiques",
+        ):
+            with self.subTest(reference=text):
+                self.assertIn(text, page)
+        for href in re.findall(r'href="([^"#][^"]*)"', page):
+            if href.startswith(("https://", "mailto:")):
+                continue
+            target = ROOT / href
+            if not target.is_file() and target.suffix == ".html":
+                target = target.with_suffix(".md")
+            self.assertTrue(target.is_file(), href)
+        for source in re.findall(r'<img[^>]+src="([^"]+)"', page):
+            if not source.startswith("https://"):
+                self.assertTrue((ROOT / source).is_file(), source)
+
     def test_readme_prominently_links_the_rendered_user_guide(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         participant = (ROOT / "docs/participant.md").read_text(encoding="utf-8")

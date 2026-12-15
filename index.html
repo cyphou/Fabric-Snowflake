@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Choisir un parcours participant Fabric × Snowflake : Finance, Industry / Refinery ou le lab Retail de référence.">
+  <title>Fabric × Snowflake — Ateliers Finance et Industry</title>
+  <style>
+    :root{font-family:Inter,Segoe UI,Arial,sans-serif;color-scheme:dark;--bg:#081a29;--panel:#102739;--panel-2:#133247;--ink:#f4f8fc;--muted:#aec1d1;--line:#29475a;--fabric:#49d3b5;--snow:#57c7f1;--gold:#ffcf77;--shadow:0 24px 70px #0005}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#15334a 0,transparent 36%),radial-gradient(ellipse at 100% 20%,#123b3c70 0,transparent 35%),var(--bg);color:var(--ink)}a{color:inherit}a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button{font:inherit}
+    .shell{width:min(1180px,calc(100% - 40px));margin:auto}.topbar{height:78px;border-bottom:1px solid #ffffff15;background:#081a29dc;backdrop-filter:blur(16px)}.topbar .shell{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--fabric),var(--snow));color:#092235;font-size:23px;font-weight:900}.brand strong{display:block;font-size:14px;letter-spacing:.08em}.brand small{display:block;margin-top:3px;color:var(--muted);font-size:10px;letter-spacing:.16em}.nav{display:flex;align-items:center;gap:20px}.nav a{text-decoration:none;color:var(--muted);font-size:13px}.nav a:hover{color:var(--ink)}.logos{display:flex;align-items:center;gap:15px;padding-left:20px;border-left:1px solid #ffffff20}.logos img{display:block;width:auto;object-fit:contain}.logos .fabric-logo{width:28px;height:30px}.logos .snow-logo{width:102px;height:26px}
+    .hero{display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center;padding:68px 0 54px}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--fabric);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:2px;background:currentColor}.hero h1{max-width:680px;margin:17px 0 16px;font-size:clamp(42px,6.5vw,76px);line-height:1.02;letter-spacing:-.055em}.hero h1 span{color:var(--fabric)}.lead{max-width:610px;margin:0;color:var(--muted);font-size:18px;line-height:1.6}.actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:27px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 17px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-size:13px;font-weight:750;transition:transform .18s ease,border-color .18s ease}.button:hover{transform:translateY(-2px);border-color:var(--fabric)}.button.primary{color:#082129;background:linear-gradient(120deg,var(--fabric),#8ce9c7);border-color:transparent}.button.secondary{background:#ffffff08}
+    .hero-art{position:relative;padding:14px;border:1px solid #ffffff20;border-radius:23px;background:linear-gradient(150deg,#ffffff12,#ffffff04);box-shadow:var(--shadow)}.hero-art img{display:block;width:100%;height:auto;border-radius:14px}.art-caption{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 2px;color:var(--muted);font-size:11px}.art-caption span:last-child{color:var(--gold)}
+    .status-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#ffffff06}.status{display:flex;gap:11px;align-items:center;min-height:48px;padding:6px 10px}.status-dot{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:var(--fabric);box-shadow:0 0 0 5px #49d3b51a}.status:nth-child(2) .status-dot{background:var(--snow);box-shadow:0 0 0 5px #57c7f11a}.status:nth-child(3) .status-dot{background:var(--gold);box-shadow:0 0 0 5px #ffcf771a}.status b{display:block;font-size:12px}.status small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.35}
+    .section{padding:60px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}.section-head h2{margin:0;font-size:clamp(28px,4vw,42px);letter-spacing:-.04em}.section-head p{max-width:490px;margin:0;color:var(--muted);font-size:14px;line-height:1.55}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.scenario{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#102739f5,#0d2232f5);box-shadow:0 16px 45px #0003}.scenario-shot{position:relative;overflow:hidden;background:#eaf0f4;aspect-ratio:16/8.4}.scenario-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}.scenario-shot:after{content:"CAPTURE POWER BI · GROUPE 01";position:absolute;left:13px;top:13px;padding:7px 10px;border-radius:99px;background:#071a2ada;color:#f4f8fc;font-size:9px;font-weight:800;letter-spacing:.1em}.scenario-body{padding:22px}.scenario-label{display:flex;align-items:center;gap:8px;color:var(--fabric);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.scenario.industry .scenario-label{color:var(--snow)}.scenario h3{margin:10px 0 8px;font-size:23px;letter-spacing:-.03em}.scenario p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}.metric-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 19px}.metric{padding:7px 10px;border:1px solid #ffffff1b;border-radius:99px;background:#ffffff08;font-size:11px;color:#dce8f1}.scenario-links{display:flex;flex-wrap:wrap;gap:9px}.scenario-links .button{min-height:40px;font-size:12px;padding:0 13px}
+    .retail-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:25px;border:1px solid #ffffff1c;border-radius:19px;background:linear-gradient(110deg,#133247,#102637)}.retail-card h3{margin:0 0 7px;font-size:21px}.retail-card p{max-width:720px;margin:0;color:var(--muted);font-size:13px;line-height:1.55}.retail-card .button{white-space:nowrap}
+    .resource-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.resource{display:flex;flex-direction:column;gap:9px;min-height:145px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#ffffff06;text-decoration:none}.resource:hover{border-color:var(--fabric);background:#ffffff0b}.resource .number{color:var(--fabric);font-size:11px;font-weight:800;letter-spacing:.12em}.resource strong{font-size:14px}.resource span:last-child{color:var(--muted);font-size:12px;line-height:1.45}
+    .notice{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:19px;border:1px solid #ffcf7740;border-radius:15px;background:#ffcf770b;color:#f5e6c6}.notice-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#ffcf771a;color:var(--gold);font-weight:900}.notice p{margin:0;font-size:13px;line-height:1.55}.notice strong{color:#fff2cf}.foot{padding:26px 0 34px;border-top:1px solid #ffffff15;color:var(--muted);font-size:11px}.foot .shell{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px;padding-top:48px}.hero-art{max-width:680px}.status-strip{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.resource-grid{grid-template-columns:repeat(2,1fr)}.section{padding:42px 0}.section-head{display:block}.section-head p{margin-top:10px}.nav{gap:12px}.nav a{font-size:12px}}
+    @media(max-width:560px){.shell{width:min(100% - 28px,1180px)}.topbar{height:auto;min-height:70px}.topbar .shell{flex-wrap:wrap;padding:10px 0}.nav{order:3;width:100%;justify-content:space-between;padding-top:5px;border-top:1px solid #ffffff15}.logos{margin-left:auto;padding-left:11px;gap:9px}.logos .snow-logo{width:78px}.hero{padding:38px 0}.hero h1{font-size:43px}.lead{font-size:16px}.actions .button{flex:1}.scenario-body{padding:18px}.scenario h3{font-size:20px}.retail-card{grid-template-columns:1fr}.retail-card .button{justify-self:start}.resource-grid{grid-template-columns:1fr 1fr}.resource{min-height:150px;padding:14px}.foot .shell{align-items:flex-start;flex-direction:column}.section-head h2{font-size:30px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell">
+      <a class="brand" href="#haut" aria-label="Fabric et Snowflake, accueil">
+        <span class="brand-mark" aria-hidden="true">×</span>
+        <span><strong>MICROSOFT × SNOWFLAKE</strong><small>DATA BOTH WAYS · AGENTS TOGETHER</small></span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#parcours">Parcours</a>
+        <a href="#retail">Référence Retail</a>
+        <a href="#ressources">Ressources</a>
+      </nav>
+      <div class="logos" aria-label="Logos Microsoft Fabric et Snowflake">
+        <img class="fabric-logo" src="docs/assets/Fabric-official.svg" alt="Microsoft Fabric">
+        <img class="snow-logo" src="docs/assets/Snowflake-official.png" alt="Snowflake">
+      </div>
+    </div>
+  </header>
+  <main id="haut" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">CrossLab · ateliers participants · 90 min</div>
+        <h1 id="hero-title">Data both ways.<br><span>Agents together.</span></h1>
+        <p class="lead">Choisissez votre scénario, suivez le guide étape par étape et comparez les résultats avec les références SQL. Finance et Industry ont des parcours séparés ; le Retail reste le lab de référence externe.</p>
+        <div class="actions">
+          <a class="button primary" href="docs/participant-finance.html">Commencer Finance <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="docs/participant-industry.html">Commencer Industry <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="docs/assets/workshop/industry-report-overview.png" alt="Rapport Power BI de démonstration Industry : déficit d’unités bonnes par ligne">
+        <figcaption class="art-caption"><span>Rapport Industry · capture réelle du groupe 01</span><span>Jeu synthétique</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="status-strip" aria-label="Périmètre et état des ateliers">
+      <div class="status"><span class="status-dot" aria-hidden="true"></span><span><b>Guides participants distincts</b><small>Finance · Industry / Refinery · Retail</small></span></div>
+      <div class="status"><span class="status-dot" aria-hidden="true"></span><span><b>Captures authentiques</b><small>Task Flow et rapports Power BI group 01</small></span></div>
+      <div class="status"><span class="status-dot" aria-hidden="true"></span><span><b>Données synthétiques</b><small>Les ponts Snowflake/Fabric restent à valider</small></span></div>
+    </section>
+
+    <section id="parcours" class="section" aria-labelledby="parcours-title">
+      <div class="section-head">
+        <h2 id="parcours-title">Choisir un parcours</h2>
+        <p>Les captures Finance et Industry viennent des espaces de référence du groupe 01. Les jeux de démonstration et leurs indicateurs sont synthétiques, pas des données d’entreprise.</p>
+      </div>
+      <div class="cards">
+        <article class="scenario finance">
+          <div class="scenario-shot"><img src="docs/assets/workshop/finance-report-overview.png" alt="Capture réelle du rapport Finance : Q3 Budget, Q3 Actual, variation par site et catégorie" loading="eager"></div>
+          <div class="scenario-body">
+            <div class="scenario-label">Parcours Finance · Snowflake + self-service Fabric</div>
+            <h3>Où le budget a-t-il été dépassé ?</h3>
+            <p>Partez du rapport Q3 en USD, retrouvez LO04 et sa contribution Energy &amp; Utilities, puis comparez au snapshot Finance du kit Snowflake. SharePoint entreprise n’est pas inclus dans le jeu.</p>
+            <div class="metric-row"><span class="metric">90 minutes</span><span class="metric">Q3 2026 · USD</span><span class="metric">LO04 · +40 369,14 $</span></div>
+            <div class="scenario-links"><a class="button primary" href="docs/participant-finance.html">Ouvrir le guide Finance →</a><a class="button secondary" href="kits/CrossLab-Finance-Snowflake.zip">Télécharger le kit</a></div>
+          </div>
+        </article>
+        <article class="scenario industry">
+          <div class="scenario-shot"><img src="docs/assets/workshop/industry-report-overview.png" alt="Capture réelle du rapport Industry : production, unités bonnes et déficit par ligne" loading="eager"></div>
+          <div class="scenario-body">
+            <div class="scenario-label">Parcours Industry / Refinery · Fabric + Snowflake CRM cible</div>
+            <h3>Quelle ligne manque le plus sa cible ?</h3>
+            <p>Suivez le Task Flow Refinery, comparez les écarts de production et les rejets, puis vérifiez la décomposition du déficit dans le kit Snowflake synthétique. Le kit ne contient pas le CRM.</p>
+            <div class="metric-row"><span class="metric">90 minutes</span><span class="metric">23–29 nov. 2026</span><span class="metric">P02-L03 · 3 844 unités</span></div>
+            <div class="scenario-links"><a class="button primary" href="docs/participant-industry.html">Ouvrir le guide Industry →</a><a class="button secondary" href="kits/CrossLab-Industry-Snowflake.zip">Télécharger le kit</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="retail" class="section" aria-labelledby="retail-title">
+      <div class="retail-card">
+        <div><div class="scenario-label">Parcours externe · référence</div><h3 id="retail-title">Connecter les données Retail entre Fabric et Snowflake</h3><p>Le tutoriel Retail couvre les ventes live, les objectifs Snowflake, OneLake et l’orchestration Retail. Il utilise un environnement, des scripts et des connexions séparés des kits CrossLab Finance/Industry.</p></div>
+        <a class="button secondary" href="https://marc-hadjeje.github.io/lab-snowflake/participant.html">Ouvrir le tutoriel Retail ↗</a>
+      </div>
+    </section>
+
+    <section id="ressources" class="section" aria-labelledby="resources-title">
+      <div class="section-head"><h2 id="resources-title">Ressources de l’atelier</h2><p>Les liens Snowflake, OneLake, MCP et SharePoint ne constituent pas une preuve d’intégration. Validez chaque connexion avec son propriétaire.</p></div>
+      <div class="resource-grid">
+        <a class="resource" href="docs/use-cases-slides.html"><span class="number">01 · PRÉSENTER</span><strong>Slides interactives</strong><span>Architecture Retail, Finance et Industry, limites et séquence de démo.</span></a>
+        <a class="resource" href="docs/preparation-snowflake.html"><span class="number">02 · ORGANISER</span><strong>Préparation Snowflake</strong><span>Rôles, chargements, Cortex et preuves distinctes OneLake / MCP.</span></a>
+        <a class="resource" href="docs/scenario-finance.html"><span class="number">03 · FINANCE</span><strong>Architecture cible Finance</strong><span>Finance maître Snowflake ; self-service Fabric et SharePoint à approuver.</span></a>
+        <a class="resource" href="docs/scenario-industry.html"><span class="number">04 · INDUSTRY</span><strong>Architecture cible Industry</strong><span>Opérations Fabric ; CRM Snowflake et clé de rapprochement à valider.</span></a>
+      </div>
+    </section>
+
+    <aside class="notice" aria-label="Limites des captures et des kits">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <p><strong>À propos des captures et des connecteurs.</strong> Les écrans intégrés sont de vraies captures des rapports et Task Flows group 01, pris le 15 décembre 2026. Le rapport affiche des scénarios synthétiques. Les kits SQL sont des instantanés hors ligne ; SharePoint entreprise, CRM Industry, les miroirs, les volumes Iceberg et les connexions MCP ne sont pas déclarés déployés par cette page.</p>
+    </aside>
+  </main>
+  <footer class="foot"><div class="shell"><span>Fabric × Snowflake · CrossLab Finance &amp; Industry</span><a href="README.md">Documentation et sources du dépôt</a></div></footer>
+</body>
+</html>

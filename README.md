@@ -8,6 +8,8 @@
 
 Deux kits prêts à préparer un atelier Fabric × Snowflake sur les scénarios synthétiques CrossLab : **un kit Finance** et **un kit Industry (Refinery)**. Le déroulé reprend la structure de la préparation Snowflake Retail et de son atelier participant de 90 minutes.
 
+**Page d’entrée GitHub Pages :** [Fabric × Snowflake — ateliers participants](https://cyphou.github.io/Fabric-Snowflake/).
+
 ## Guide utilisateur
 
 **Vous participez à l’atelier ?** Choisissez votre parcours participant de 90 minutes : [Finance](https://cyphou.github.io/Fabric-Snowflake/docs/participant-finance.html) · [Industry / Refinery](https://cyphou.github.io/Fabric-Snowflake/docs/participant-industry.html) · [Retail officiel](https://marc-hadjeje.github.io/lab-snowflake/participant.html). Finance et Industry contiennent chacun deux captures réelles de leur workspace et de leur rapport Power BI group 01, prises le 15 décembre 2026 ; les résultats marqués dans ces rapports sont synthétiques. Le [guide d’entrée](https://cyphou.github.io/Fabric-Snowflake/docs/participant.html) aide à choisir le parcours. Pour préparer l’atelier, utilisez le [guide organisateur Snowflake](https://cyphou.github.io/Fabric-Snowflake/docs/preparation-snowflake.html).
