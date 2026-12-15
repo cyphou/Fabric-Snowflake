@@ -74,7 +74,7 @@ Voir aussi [le schéma et la préparation du scénario Industry](scenario-indust
 
 ### Écran 1 — ouvrir le parcours et le rapport Fabric
 
-<figure><a href="assets/workshop/industry-report.svg"><img src="assets/workshop/industry-report.svg" alt="Maquette du Task Flow Refinery 01 et du classement synthétique des neuf lignes de production pour la semaine du 23 au 29 novembre 2026" loading="lazy" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : Task Flow, période et résultat de référence. Elle n’est pas une capture du rapport Power BI.</figcaption></figure>
+<figure><a href="assets/workshop/industry-report.svg"><img src="assets/workshop/industry-report.svg" alt="Maquette du Task Flow Refinery 01 et du classement synthétique des neuf lignes de production pour la semaine du 23 au 29 novembre 2026" loading="eager" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : Task Flow, période et résultat de référence. Elle n’est pas une capture du rapport Power BI.</figcaption></figure>
 
 Pour le groupe de référence, ouvrez le [portail sécurisé Refinery 01](https://app.powerbi.com/groups/c7fb5dc9-df36-45e4-b955-809aeff196c1/appbackends/7e311c25-07fb-426c-8dfb-ba963a3e52d7?ctid=51336baf-4969-42f8-9001-867d642703c5), puis le [rapport Industry 01](https://app.powerbi.com/groups/c7fb5dc9-df36-45e4-b955-809aeff196c1/reports/4bf06ae4-e6fd-40ee-8f2f-f0f3ccca7d38?ctid=51336baf-4969-42f8-9001-867d642703c5). Ces liens demandent l’accès au tenant CrossLab. Les autres groupes utilisent les liens de leur propre fiche, jamais les liens group 01 d’un autre groupe.
 
@@ -87,7 +87,7 @@ Pour le groupe de référence, ouvrez le [portail sécurisé Refinery 01](https:
 
 ## 2. Comparer le résultat à Snowflake · 25 min
 
-<figure><a href="assets/workshop/industry-proof.svg"><img src="assets/workshop/industry-proof.svg" alt="Maquette comparant la requête SQL de référence sur le kit Industry et la réponse synthétique de l’agent Fabric" loading="lazy" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : contrôle numérique indépendant et périmètre de l’agent. Aucun résultat Snowsight en direct n’est représenté.</figcaption></figure>
+<figure><a href="assets/workshop/industry-proof.svg"><img src="assets/workshop/industry-proof.svg" alt="Maquette comparant la requête SQL de référence sur le kit Industry et la réponse synthétique de l’agent Fabric" loading="eager" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : contrôle numérique indépendant et périmètre de l’agent. Aucun résultat Snowsight en direct n’est représenté.</figcaption></figure>
 
 Cette étape Snowflake se fait seulement si l’organisateur a installé le kit et fourni un compte, un rôle et un warehouse autorisés. Le kit Finance/Industry est un **instantané de démonstration**, pas la base opérationnelle de Refinery. Vérifiez les cinq comptages : fait (1 512), Date (56), Line (9), Shift (3) et Product (10). Dans le schéma `KIT`, exécutez la référence suivante pour contrôler la semaine ; elle n’active ni lecture OneLake ni accès CRM :
 
@@ -131,7 +131,7 @@ Voir aussi [l’architecture Finance](scenario-finance.html).
 
 ### Écran 1 — ouvrir le parcours et le rapport Finance
 
-<figure><a href="assets/workshop/finance-report.svg"><img src="assets/workshop/finance-report.svg" alt="Maquette du Task Flow Finance 01, de la période Q3 et des écarts synthétiques par site et catégorie" loading="lazy" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : rapport du snapshot Finance démo. Les montants ne sont pas ceux d’une entreprise cliente.</figcaption></figure>
+<figure><a href="assets/workshop/finance-report.svg"><img src="assets/workshop/finance-report.svg" alt="Maquette du Task Flow Finance 01, de la période Q3 et des écarts synthétiques par site et catégorie" loading="eager" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : rapport du snapshot Finance démo. Les montants ne sont pas ceux d’une entreprise cliente.</figcaption></figure>
 
 Pour le groupe de référence, ouvrez le [portail sécurisé Finance 01](https://app.powerbi.com/groups/f6277b8e-f922-4e27-8352-65665b1657a9/appbackends/15371442-04e9-434c-a396-754c1a44d970?ctid=51336baf-4969-42f8-9001-867d642703c5), puis le [rapport Finance 01](https://app.powerbi.com/groups/f6277b8e-f922-4e27-8352-65665b1657a9/reports/9c11fa1f-a2d5-4fd8-83ad-cc7dbfe1fb7c?ctid=51336baf-4969-42f8-9001-867d642703c5). Les comptes group 02/03 suivent leur propre fiche d’accès.
 
@@ -143,7 +143,7 @@ Pour le groupe de référence, ouvrez le [portail sécurisé Finance 01](https:/
 
 ## 2. Réconcilier la démonstration Finance avec Snowflake · 20 min
 
-<figure><a href="assets/workshop/finance-proof.svg"><img src="assets/workshop/finance-proof.svg" alt="Maquette comparant le calcul du snapshot Finance dans SQL et le résultat de référence de l’agent Fabric" loading="lazy" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : l’agent démo et le kit Snowflake doivent être comparés au même filtre. Aucun SQL Snowflake en direct n’est capturé.</figcaption></figure>
+<figure><a href="assets/workshop/finance-proof.svg"><img src="assets/workshop/finance-proof.svg" alt="Maquette comparant le calcul du snapshot Finance dans SQL et le résultat de référence de l’agent Fabric" loading="eager" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : l’agent démo et le kit Snowflake doivent être comparés au même filtre. Aucun SQL Snowflake en direct n’est capturé.</figcaption></figure>
 
 Si l’organisateur a réellement préparé le compte et le rôle du kit Snowflake, contrôlez d’abord les effectifs : fait 864, Mois 24, Site 6, Catégorie 6, Devise 1. La base du kit `CROSSLAB_FINANCE_G01`, schéma `KIT`, est un snapshot synthétique indépendant du système Finance cible. Pour comparer le classement des sites :
 

@@ -58,6 +58,8 @@ class WorkshopDocsTests(unittest.TestCase):
         self.assertIn("scenario-industry.html", participant)
         self.assertIn("scenario-finance.html", participant)
         self.assertIn("scenario-retail.html", participant)
+        self.assertEqual(participant.count('loading="eager"'), 4)
+        self.assertEqual(participant.count("max-width:100%;height:auto"), 4)
         for screen in ("finance-report", "finance-proof", "industry-report", "industry-proof"):
             with self.subTest(screen=screen):
                 self.assertIn(f"assets/workshop/{screen}.svg", participant)
