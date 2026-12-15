@@ -55,10 +55,12 @@ class WorkshopDocsTests(unittest.TestCase):
         self.assertIn("3 511 274,32", finance_guide)
         self.assertIn("finance-taskflow.png", finance_guide)
         self.assertIn("finance-report-overview.png", finance_guide)
+        self.assertEqual(finance_guide.count('loading="eager"'), 2)
         self.assertIn("13 818", industry_guide)
         self.assertIn("P02-L03", industry_guide)
         self.assertIn("industry-taskflow.png", industry_guide)
         self.assertIn("industry-report-overview.png", industry_guide)
+        self.assertEqual(industry_guide.count('loading="eager"'), 2)
         for guide in (retail, industry, finance, prep, finance_guide, industry_guide):
             self.assertIn("Snowflake-official.png", guide)
             self.assertIn("Fabric-official.svg", guide)

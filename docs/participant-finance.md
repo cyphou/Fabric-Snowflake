@@ -35,7 +35,7 @@ flowchart LR
 
 ## 1. Suivre le Task Flow du workspace · 10 min
 
-<figure><a href="assets/workshop/finance-taskflow.png"><img src="assets/workshop/finance-taskflow.png" alt="Capture réelle du Task Flow CrossLab Finance du groupe 01, cinq étapes reliées et question de dépenses synthétiques" width="1280" style="max-width:100%;height:auto"></a><figcaption>Capture réelle du workspace Finance 01. Les libellés des cartes sont abrégés par l’interface ; la liste complète est donnée ci-dessous. Le Task Flow est un plan de navigation et ne déclenche pas d’exécution.</figcaption></figure>
+<figure><a href="assets/workshop/finance-taskflow.png"><img src="assets/workshop/finance-taskflow.png" alt="Capture réelle du Task Flow CrossLab Finance du groupe 01, cinq étapes reliées et question de dépenses synthétiques" loading="eager" width="1280" style="max-width:100%;height:auto"></a><figcaption>Capture réelle du workspace Finance 01. Les libellés des cartes sont abrégés par l’interface ; la liste complète est donnée ci-dessous. Le Task Flow est un plan de navigation et ne déclenche pas d’exécution.</figcaption></figure>
 
 Ouvrez [wks_finance_group_01](https://app.powerbi.com/groups/f6277b8e-f922-4e27-8352-65665b1657a9/list?ctid=51336baf-4969-42f8-9001-867d642703c5). Dans **Task Flow**, suivez ces cinq étapes :
 
@@ -47,7 +47,7 @@ Ouvrez [wks_finance_group_01](https://app.powerbi.com/groups/f6277b8e-f922-4e27-
 
 ## 2. Lire le rapport Power BI · 20 min
 
-<figure><a href="assets/workshop/finance-report-overview.png"><img src="assets/workshop/finance-report-overview.png" alt="Capture réelle du rapport FinanceOperatingSpendOverview : KPI Q3, graphique budget/réel par site et tableau de contributions par catégorie" width="1600" style="max-width:100%;height:auto"></a><figcaption>Capture réelle du rapport FinanceOperatingSpendOverview, workspace group 01. Tous les montants portent le libellé de scénario synthétique ; la table peut défiler.</figcaption></figure>
+<figure><a href="assets/workshop/finance-report-overview.png"><img src="assets/workshop/finance-report-overview.png" alt="Capture réelle du rapport FinanceOperatingSpendOverview : KPI Q3, graphique budget/réel par site et tableau de contributions par catégorie" loading="eager" width="1600" style="max-width:100%;height:auto"></a><figcaption>Capture réelle du rapport FinanceOperatingSpendOverview, workspace group 01. Tous les montants portent le libellé de scénario synthétique ; la table peut défiler.</figcaption></figure>
 
 Ouvrez le [rapport Finance 01](https://app.powerbi.com/groups/f6277b8e-f922-4e27-8352-65665b1657a9/reports/9c11fa1f-a2d5-4fd8-83ad-cc7dbfe1fb7c?ctid=51336baf-4969-42f8-9001-867d642703c5). L’exercice est fixé au **Q3 civil 2026**, en **USD** : du 1er juillet inclus au 1er octobre exclu.
 

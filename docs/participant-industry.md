@@ -35,7 +35,7 @@ flowchart LR
 
 ## 1. Suivre le Task Flow et trouver le fait · 10 min
 
-<figure><a href="assets/workshop/industry-taskflow.png"><img src="assets/workshop/industry-taskflow.png" alt="Capture réelle du Task Flow CrossLab Refinery du groupe 01 avec cinq étapes reliées" width="1280" style="max-width:100%;height:auto"></a><figcaption>Capture réelle du workspace Refinery 01. Les titres de certaines cartes sont abrégés par l’interface ; le guide les donne en entier. Les flèches ne déclenchent pas de traitements.</figcaption></figure>
+<figure><a href="assets/workshop/industry-taskflow.png"><img src="assets/workshop/industry-taskflow.png" alt="Capture réelle du Task Flow CrossLab Refinery du groupe 01 avec cinq étapes reliées" loading="eager" width="1280" style="max-width:100%;height:auto"></a><figcaption>Capture réelle du workspace Refinery 01. Les titres de certaines cartes sont abrégés par l’interface ; le guide les donne en entier. Les flèches ne déclenchent pas de traitements.</figcaption></figure>
 
 Ouvrez [wks_refinery_group_01](https://app.powerbi.com/groups/c7fb5dc9-df36-45e4-b955-809aeff196c1/list?ctid=51336baf-4969-42f8-9001-867d642703c5), puis suivez les cinq cartes : **01 Start with the question**, **02 Load the inputs**, **03 Verify the data**, **04 Review the KPIs**, **05 Ask the Data Agent**. Les deux fichiers CSV nourrissent un notebook Python et un pipeline déjà préparés ; le Task Flow est une carte et n’exécute rien.
 
@@ -43,7 +43,7 @@ Dans **IndustryPipelineDemoLakehouse**, le fait est `operations.DemoShiftPerform
 
 ## 2. Lire le rapport Power BI · 20 min
 
-<figure><a href="assets/workshop/industry-report-overview.png"><img src="assets/workshop/industry-report-overview.png" alt="Capture réelle du rapport IndustryShiftPerformanceOverview : KPI de production et qualité, écart de production, rejets et déficit par ligne" width="1600" style="max-width:100%;height:auto"></a><figcaption>Capture réelle du rapport IndustryShiftPerformanceOverview, workspace Refinery 01. Le libellé du rapport précise que le scénario et ses volumes sont synthétiques.</figcaption></figure>
+<figure><a href="assets/workshop/industry-report-overview.png"><img src="assets/workshop/industry-report-overview.png" alt="Capture réelle du rapport IndustryShiftPerformanceOverview : KPI de production et qualité, écart de production, rejets et déficit par ligne" loading="eager" width="1600" style="max-width:100%;height:auto"></a><figcaption>Capture réelle du rapport IndustryShiftPerformanceOverview, workspace Refinery 01. Le libellé du rapport précise que le scénario et ses volumes sont synthétiques.</figcaption></figure>
 
 Ouvrez le [rapport Industry 01](https://app.powerbi.com/groups/c7fb5dc9-df36-45e4-b955-809aeff196c1/reports/4bf06ae4-e6fd-40ee-8f2f-f0f3ccca7d38?ctid=51336baf-4969-42f8-9001-867d642703c5). Les KPI observés sur la capture sont : plan **133 376**, bonnes **119 558**, déficit **13 818** et rejets **4 500**. Le tableau est trié par déficit décroissant ; `P02-L03` est en tête.
 
