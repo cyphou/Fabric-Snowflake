@@ -10,7 +10,7 @@ Deux kits prêts à préparer un atelier Fabric × Snowflake sur les scénarios 
 
 ## Guide utilisateur
 
-**Vous participez à l’atelier ?** Ouvrez le [guide utilisateur illustré — parcours participant (90 min)](https://cyphou.github.io/Fabric-Snowflake/docs/participant.html). Il explique quoi ouvrir, dans quel ordre et comment comparer les résultats Retail, Industry et Finance. Industry et Finance comprennent quatre écrans pédagogiques annotés, recalculés depuis les CSV synthétiques et clairement distingués de captures d’un compte réel. Pour préparer l’atelier, utilisez le [guide organisateur Snowflake](https://cyphou.github.io/Fabric-Snowflake/docs/preparation-snowflake.html).
+**Vous participez à l’atelier ?** Choisissez votre parcours participant de 90 minutes : [Finance](https://cyphou.github.io/Fabric-Snowflake/docs/participant-finance.html) · [Industry / Refinery](https://cyphou.github.io/Fabric-Snowflake/docs/participant-industry.html) · [Retail officiel](https://marc-hadjeje.github.io/lab-snowflake/participant.html). Finance et Industry contiennent chacun deux captures réelles de leur workspace et de leur rapport Power BI group 01, prises le 15 décembre 2026 ; les résultats marqués dans ces rapports sont synthétiques. Le [guide d’entrée](https://cyphou.github.io/Fabric-Snowflake/docs/participant.html) aide à choisir le parcours. Pour préparer l’atelier, utilisez le [guide organisateur Snowflake](https://cyphou.github.io/Fabric-Snowflake/docs/preparation-snowflake.html).
 
 ## Kits
 
@@ -55,7 +55,7 @@ Les flèches représentent des flux proposés : **les pointillés/bridges et les
 ## Guides de fonctionnement et d’usage
 
 - [Présentation en ligne — slides interactives](https://cyphou.github.io/Fabric-Snowflake/docs/use-cases-slides.html) · [source HTML](docs/use-cases-slides.html) : cadre et bandeau de marque inspirés du deck Retail, avec logos officiels Microsoft Fabric et Snowflake hébergés localement ([sources et crédits](docs/assets/README.md)). Flèches/Page Up/Page Down pour avancer, `F` pour plein écran et `P` pour imprimer en PDF.
-- **Guide utilisateur** : [ouvrir le parcours participant (90 min)](https://cyphou.github.io/Fabric-Snowflake/docs/participant.html) · [source Markdown](https://github.com/cyphou/Fabric-Snowflake/blob/main/docs/participant.md). Trois parcours : **Retail**, **Industry/Refinery** et **Finance**.
+- **Guides participants (90 min)** : [Finance](https://cyphou.github.io/Fabric-Snowflake/docs/participant-finance.html) et [Industry/Refinery](https://cyphou.github.io/Fabric-Snowflake/docs/participant-industry.html), avec captures réelles du Task Flow et du rapport Power BI group 01 ; [page pour choisir son parcours](https://cyphou.github.io/Fabric-Snowflake/docs/participant.html) · [source Finance](https://github.com/cyphou/Fabric-Snowflake/blob/main/docs/participant-finance.md) · [source Industry](https://github.com/cyphou/Fabric-Snowflake/blob/main/docs/participant-industry.md).
 - **Guide organisateur** : [ouvrir la préparation Snowflake](https://cyphou.github.io/Fabric-Snowflake/docs/preparation-snowflake.html) · [source Markdown](https://github.com/cyphou/Fabric-Snowflake/blob/main/docs/preparation-snowflake.md) : responsabilités, installation des données natives, vérification Cortex et contrôles distincts Iceberg/MCP.
 - Fonctionnement des scénarios : [Industry](https://cyphou.github.io/Fabric-Snowflake/docs/scenario-industry.html) · [Finance](https://cyphou.github.io/Fabric-Snowflake/docs/scenario-finance.html) · [Retail](https://cyphou.github.io/Fabric-Snowflake/docs/scenario-retail.html) : placement des données, flux bidirectionnels cibles, agents et contrôles de chaque frontière.
 - Le scénario Retail correspond au lab Retail existant et utilise ses propres scripts, assets RTI, tables, miroir et routeur Foundry. Il est décrit dans le [guide Retail officiel](https://marc-hadjeje.github.io/lab-snowflake/participant.html) ; il n’est pas contenu dans les deux ZIP de ce dépôt.
@@ -77,7 +77,7 @@ L’alignement au cadre [Microsoft × Snowflake Retail](https://retail-simulator
 1. Télécharger **une seule** archive, correspondant au domaine du groupe.
 2. Suivre `preparation-snowflake.md` avant l’atelier : vérifier le compte et le rôle Snowflake, faire approuver le warehouse dédié et son coût avant sa création, préparer la base et le stage, charger les CSV, puis contrôler les cardinalités et le résultat métier. L’emploi d’un warehouse existant exige d’adapter et de vérifier les références du kit.
 3. Le script `02_upload_cli.sql` est propre au poste qui a créé le kit. Après extraction sur un autre ordinateur, exécuter `python -B prepare_upload.py`, puis lancer le SQL produit avec Snowflake CLI. Snowsight peut aussi téléverser les fichiers manuellement au stage.
-4. Suivre `participant.md` pendant l’atelier : observer Fabric et le rapport Power BI, comparer le snapshot Snowflake, puis distinguer la lecture OneLake via Iceberg de l’appel au Data Agent publié par MCP.
+4. Suivre `participant.md` pour choisir le parcours ; les ZIP embarquent chacun le guide Finance ou Industry adapté aux captures et liens group 01.
 
 ## Périmètre et état
 

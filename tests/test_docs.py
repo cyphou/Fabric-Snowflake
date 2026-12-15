@@ -3,11 +3,11 @@ import importlib.util
 import io
 import json
 import re
+import struct
 import unittest
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
-from xml.etree import ElementTree
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,14 +23,19 @@ class WorkshopDocsTests(unittest.TestCase):
         self.assertIn("## Guide utilisateur", readme)
         self.assertLess(readme.index("## Guide utilisateur"), readme.index("## Kits"))
         self.assertIn("https://cyphou.github.io/Fabric-Snowflake/docs/participant.html", readme)
+        self.assertIn("https://cyphou.github.io/Fabric-Snowflake/docs/participant-finance.html", readme)
+        self.assertIn("https://cyphou.github.io/Fabric-Snowflake/docs/participant-industry.html", readme)
         self.assertIn("https://cyphou.github.io/Fabric-Snowflake/docs/preparation-snowflake.html", readme)
-        self.assertIn("# Guide utilisateur", participant)
+        self.assertIn("participant-finance.html", participant)
+        self.assertIn("participant-industry.html", participant)
 
     def test_scenario_distinctions_and_sources(self):
         retail = (ROOT / "docs/scenario-retail.md").read_text(encoding="utf-8")
         industry = (ROOT / "docs/scenario-industry.md").read_text(encoding="utf-8")
         finance = (ROOT / "docs/scenario-finance.md").read_text(encoding="utf-8")
         participant = (ROOT / "docs/participant.md").read_text(encoding="utf-8")
+        finance_guide = (ROOT / "docs/participant-finance.md").read_text(encoding="utf-8")
+        industry_guide = (ROOT / "docs/participant-industry.md").read_text(encoding="utf-8")
         prep = (ROOT / "docs/preparation-snowflake.md").read_text(encoding="utf-8")
         self.assertIn("SALES_TARGET_RATE", retail)
         self.assertIn("Mirrored", retail)
@@ -43,9 +48,18 @@ class WorkshopDocsTests(unittest.TestCase):
         self.assertIn("système maître Finance est Snowflake", finance)
         self.assertIn("SharePoint", finance)
         self.assertIn("ne contient pas les données SharePoint", finance)
-        self.assertIn("Data Agent publié", participant)
-        self.assertIn("SharePoint", participant)
-        for guide in (retail, industry, finance, prep, participant):
+        self.assertIn("Retail officiel", participant)
+        self.assertIn("SharePoint", finance_guide)
+        self.assertIn("rapport Power BI", finance_guide)
+        self.assertIn("wks_finance_group_01", finance_guide)
+        self.assertIn("3 511 274,32", finance_guide)
+        self.assertIn("finance-taskflow.png", finance_guide)
+        self.assertIn("finance-report-overview.png", finance_guide)
+        self.assertIn("13 818", industry_guide)
+        self.assertIn("P02-L03", industry_guide)
+        self.assertIn("industry-taskflow.png", industry_guide)
+        self.assertIn("industry-report-overview.png", industry_guide)
+        for guide in (retail, industry, finance, prep, finance_guide, industry_guide):
             self.assertIn("Snowflake-official.png", guide)
             self.assertIn("Fabric-official.svg", guide)
             self.assertIn("```mermaid", guide)
@@ -55,19 +69,37 @@ class WorkshopDocsTests(unittest.TestCase):
             self.assertEqual(fences.count("mermaid"), 1)
         self.assertIn("non testé", prep)
         self.assertIn("aucun", prep.lower())
-        self.assertIn("scenario-industry.html", participant)
-        self.assertIn("scenario-finance.html", participant)
-        self.assertIn("scenario-retail.html", participant)
-        self.assertEqual(participant.count('loading="eager"'), 4)
-        self.assertEqual(participant.count("max-width:100%;height:auto"), 4)
-        for screen in ("finance-report", "finance-proof", "industry-report", "industry-proof"):
-            with self.subTest(screen=screen):
-                self.assertIn(f"assets/workshop/{screen}.svg", participant)
-                image_path = ROOT / f"docs/assets/workshop/{screen}.svg"
-                image = image_path.read_text(encoding="utf-8")
-                self.assertIn("ILLUSTRATION", image)
-                self.assertRegex(image.lower(), r"synth[ée]t")
-                ElementTree.parse(image_path)
+        self.assertIn("scenario-industry.html", industry_guide)
+        self.assertIn("scenario-finance.html", finance_guide)
+        for image in (
+            "finance-taskflow.png", "finance-report-overview.png",
+            "industry-taskflow.png", "industry-report-overview.png",
+        ):
+            with self.subTest(image=image):
+                content = (ROOT / "docs/assets/workshop" / image).read_bytes()
+                self.assertEqual(content[:8], b"\x89PNG\r\n\x1a\n")
+                width, height = struct.unpack(">II", content[16:24])
+                self.assertGreaterEqual(width, 1200)
+                self.assertGreaterEqual(height, 250)
+
+    def test_published_report_snapshots_match_packaged_csvs(self):
+        with ZipFile(ROOT / "kits/CrossLab-Finance-Snowflake.zip") as archive:
+            rows = csv.DictReader(io.StringIO(archive.read("data/DemoOperatingSpend.csv").decode("utf-8")))
+            selected = [row for row in rows if "2026-07-01" <= row["MonthStart"] < "2026-10-01" and row["CurrencyCode"] == "USD"]
+            budget = sum(Decimal(row["BudgetAmount"]) for row in selected)
+            actual = sum(Decimal(row["ActualAmount"]) for row in selected)
+            self.assertEqual(budget, Decimal("3391222.50"))
+            self.assertEqual(actual, Decimal("3511274.32"))
+            self.assertEqual(actual - budget, Decimal("120051.82"))
+        with ZipFile(ROOT / "kits/CrossLab-Industry-Snowflake.zip") as archive:
+            rows = csv.DictReader(io.StringIO(archive.read("data/DemoShiftPerformance.csv").decode("utf-8")))
+            selected = [row for row in rows if "2026-11-23" <= row["ProductionDate"] < "2026-11-30"]
+            planned = sum(int(row["PlannedUnits"]) for row in selected)
+            produced = sum(int(row["ProducedUnits"]) for row in selected)
+            rejected = sum(int(row["RejectedUnits"]) for row in selected)
+            self.assertEqual((planned, produced, rejected), (133376, 124058, 4500))
+            self.assertEqual(produced - rejected, 119558)
+            self.assertEqual(planned - produced + rejected, 13818)
 
     def test_both_archives_contain_both_scenario_runbooks(self):
         for name in ("CrossLab-Finance-Snowflake.zip", "CrossLab-Industry-Snowflake.zip"):
@@ -79,18 +111,28 @@ class WorkshopDocsTests(unittest.TestCase):
                          "docs/scenario-finance.md"} <= entries)
                 self.assertTrue({"assets/Fabric-official.svg", "assets/Snowflake-official.png",
                                  "docs/assets/Fabric-official.svg", "docs/assets/Snowflake-official.png"} <= entries)
-                for screen in ("finance-report", "finance-proof", "industry-report", "industry-proof"):
+                expected_domain = "Finance" if name.startswith("CrossLab-Finance") else "Industry"
+                expected_screens = ("finance-taskflow.png", "finance-report-overview.png") if expected_domain == "Finance" else (
+                    "industry-taskflow.png", "industry-report-overview.png")
+                other_screens = ("industry-taskflow.png", "industry-report-overview.png") if expected_domain == "Finance" else (
+                    "finance-taskflow.png", "finance-report-overview.png")
+                for screen in expected_screens:
                     with self.subTest(archive=name, screen=screen):
-                        self.assertIn(f"assets/workshop/{screen}.svg", entries)
-                        self.assertIn(f"docs/assets/workshop/{screen}.svg", entries)
-                        self.assertEqual(archive.read(f"assets/workshop/{screen}.svg"),
-                                         archive.read(f"docs/assets/workshop/{screen}.svg"))
-                        self.assertIn(b"ILLUSTRATION", archive.read(f"assets/workshop/{screen}.svg"))
+                        self.assertIn(f"assets/workshop/{screen}", entries)
+                        self.assertEqual(archive.read(f"assets/workshop/{screen}"),
+                                         (ROOT / "docs/assets/workshop" / screen).read_bytes())
+                for screen in other_screens:
+                    self.assertNotIn(f"assets/workshop/{screen}", entries)
                 participant = archive.read("participant.md").decode("utf-8")
-                self.assertIn("# Guide utilisateur", participant)
-                self.assertTrue("archive Industry extraite" in participant
-                                or "CrossLab Industry Snowflake archive" in participant)
-                self.assertIn("Retail", participant)
+                self.assertIn(f"# Guide participant {expected_domain}", participant)
+                self.assertIn("Power BI", participant)
+                scenario = "industry" if expected_domain == "Industry" else "finance"
+                self.assertIn(f"(docs/scenario-{scenario}.md)", participant)
+                for screen in expected_screens:
+                    self.assertIn(f"assets/workshop/{screen}", entries)
+                    self.assertIn(f"assets/workshop/{screen}", participant)
+                for screen in other_screens:
+                    self.assertNotIn(f"assets/workshop/{screen}", entries)
                 for guide in ("preparation-snowflake.md", "participant.md", "docs/scenario-industry.md",
                               "docs/scenario-retail.md", "docs/scenario-finance.md"):
                     text = archive.read(guide).decode("utf-8")
@@ -99,11 +141,8 @@ class WorkshopDocsTests(unittest.TestCase):
                     self.assertIn("```mermaid", text)
                     self.assertIn("Fabric-official.svg", text)
                     self.assertIn("Snowflake-official.png", text)
-                packaged_participant = archive.read("participant.md").decode("utf-8")
-                for screen in ("finance-report", "finance-proof", "industry-report", "industry-proof"):
-                    self.assertIn(f"assets/workshop/{screen}.svg", packaged_participant)
                 prep = archive.read("preparation-snowflake.md").decode("utf-8")
-                for path in package_docs.INJECT:
+                for path in package_docs.files_for_archive(name):
                     with self.subTest(archive=name, path=path):
                         self.assertEqual(archive.read(path), package_docs.content_for_archive(path, name))
                 industry = archive.read("docs/scenario-industry.md").decode("utf-8")
@@ -114,9 +153,6 @@ class WorkshopDocsTests(unittest.TestCase):
                 self.assertIn('src="assets/Fabric-official.svg"', prep)
                 self.assertIn('src="assets/Fabric-official.svg"', participant)
                 self.assertIn('src="assets/Fabric-official.svg"', industry)
-                for scenario in ("scenario-retail.md", "scenario-industry.md", "scenario-finance.md"):
-                    with self.subTest(archive=name, scenario=scenario):
-                        self.assertIn(f"(docs/{scenario})", participant)
                 manifest = json.loads(archive.read("manifest.json"))
                 setup = archive.read("sql/01_setup.sql").decode("utf-8")
                 semantic_sql = archive.read("sql/04_semantic_view.sql").decode("utf-8")
