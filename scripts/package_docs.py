@@ -16,8 +16,16 @@ INJECT = {
     "docs/scenario-finance.md": GUIDES / "scenario-finance.md",
     "assets/Fabric-official.svg": GUIDES / "assets/Fabric-official.svg",
     "assets/Snowflake-official.png": GUIDES / "assets/Snowflake-official.png",
+    "assets/workshop/finance-report.svg": GUIDES / "assets/workshop/finance-report.svg",
+    "assets/workshop/finance-proof.svg": GUIDES / "assets/workshop/finance-proof.svg",
+    "assets/workshop/industry-report.svg": GUIDES / "assets/workshop/industry-report.svg",
+    "assets/workshop/industry-proof.svg": GUIDES / "assets/workshop/industry-proof.svg",
     "docs/assets/Fabric-official.svg": GUIDES / "assets/Fabric-official.svg",
     "docs/assets/Snowflake-official.png": GUIDES / "assets/Snowflake-official.png",
+    "docs/assets/workshop/finance-report.svg": GUIDES / "assets/workshop/finance-report.svg",
+    "docs/assets/workshop/finance-proof.svg": GUIDES / "assets/workshop/finance-proof.svg",
+    "docs/assets/workshop/industry-report.svg": GUIDES / "assets/workshop/industry-report.svg",
+    "docs/assets/workshop/industry-proof.svg": GUIDES / "assets/workshop/industry-proof.svg",
 }
 
 

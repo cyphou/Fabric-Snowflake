@@ -10,7 +10,7 @@ Deux kits prêts à préparer un atelier Fabric × Snowflake sur les scénarios 
 
 ## Guide utilisateur
 
-**Vous participez à l’atelier ?** Ouvrez le [guide utilisateur — parcours participant (90 min)](https://cyphou.github.io/Fabric-Snowflake/docs/participant.html). Il explique quoi ouvrir, dans quel ordre et comment comparer les résultats pour Retail, Industry et Finance. Pour préparer l’atelier, utilisez le [guide organisateur Snowflake](https://cyphou.github.io/Fabric-Snowflake/docs/preparation-snowflake.html).
+**Vous participez à l’atelier ?** Ouvrez le [guide utilisateur illustré — parcours participant (90 min)](https://cyphou.github.io/Fabric-Snowflake/docs/participant.html). Il explique quoi ouvrir, dans quel ordre et comment comparer les résultats Retail, Industry et Finance. Industry et Finance comprennent quatre écrans pédagogiques annotés, recalculés depuis les CSV synthétiques et clairement distingués de captures d’un compte réel. Pour préparer l’atelier, utilisez le [guide organisateur Snowflake](https://cyphou.github.io/Fabric-Snowflake/docs/preparation-snowflake.html).
 
 ## Kits
 

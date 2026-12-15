@@ -7,6 +7,7 @@ import unittest
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,12 +50,22 @@ class WorkshopDocsTests(unittest.TestCase):
             self.assertIn("Fabric-official.svg", guide)
             self.assertIn("```mermaid", guide)
             self.assertNotIn("''", guide)
-            self.assertEqual(guide.count("```mermaid"), guide.count("```") // 2)
+            fences = re.findall(r"(?m)^```([^\r\n]*)$", guide)
+            self.assertEqual(len(fences) % 2, 0)
+            self.assertEqual(fences.count("mermaid"), 1)
         self.assertIn("non testé", prep)
         self.assertIn("aucun", prep.lower())
         self.assertIn("scenario-industry.html", participant)
         self.assertIn("scenario-finance.html", participant)
         self.assertIn("scenario-retail.html", participant)
+        for screen in ("finance-report", "finance-proof", "industry-report", "industry-proof"):
+            with self.subTest(screen=screen):
+                self.assertIn(f"assets/workshop/{screen}.svg", participant)
+                image_path = ROOT / f"docs/assets/workshop/{screen}.svg"
+                image = image_path.read_text(encoding="utf-8")
+                self.assertIn("ILLUSTRATION", image)
+                self.assertRegex(image.lower(), r"synth[ée]t")
+                ElementTree.parse(image_path)
 
     def test_both_archives_contain_both_scenario_runbooks(self):
         for name in ("CrossLab-Finance-Snowflake.zip", "CrossLab-Industry-Snowflake.zip"):
@@ -66,6 +77,13 @@ class WorkshopDocsTests(unittest.TestCase):
                          "docs/scenario-finance.md"} <= entries)
                 self.assertTrue({"assets/Fabric-official.svg", "assets/Snowflake-official.png",
                                  "docs/assets/Fabric-official.svg", "docs/assets/Snowflake-official.png"} <= entries)
+                for screen in ("finance-report", "finance-proof", "industry-report", "industry-proof"):
+                    with self.subTest(archive=name, screen=screen):
+                        self.assertIn(f"assets/workshop/{screen}.svg", entries)
+                        self.assertIn(f"docs/assets/workshop/{screen}.svg", entries)
+                        self.assertEqual(archive.read(f"assets/workshop/{screen}.svg"),
+                                         archive.read(f"docs/assets/workshop/{screen}.svg"))
+                        self.assertIn(b"ILLUSTRATION", archive.read(f"assets/workshop/{screen}.svg"))
                 participant = archive.read("participant.md").decode("utf-8")
                 self.assertIn("# Guide utilisateur", participant)
                 self.assertTrue("archive Industry extraite" in participant
@@ -79,6 +97,9 @@ class WorkshopDocsTests(unittest.TestCase):
                     self.assertIn("```mermaid", text)
                     self.assertIn("Fabric-official.svg", text)
                     self.assertIn("Snowflake-official.png", text)
+                packaged_participant = archive.read("participant.md").decode("utf-8")
+                for screen in ("finance-report", "finance-proof", "industry-report", "industry-proof"):
+                    self.assertIn(f"assets/workshop/{screen}.svg", packaged_participant)
                 prep = archive.read("preparation-snowflake.md").decode("utf-8")
                 for path in package_docs.INJECT:
                     with self.subTest(archive=name, path=path):

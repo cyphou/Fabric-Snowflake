@@ -4,6 +4,10 @@
 
 Ce guide reprend le format d’animation du [lab Retail](https://marc-hadjeje.github.io/lab-snowflake/participant.html). Les **trois scénarios sont distincts** : utilisez la fiche et les accès de votre atelier. Les deux ZIP CrossLab contiennent seulement des exemples Finance et Industry ; les assets Retail proviennent d’un environnement séparé. Aucun parcours n’implique que l’autre système, les tables ou les agents sont déjà connectés.
 
+## Comment lire les visuels
+
+Les quatre écrans Finance/Industry ci-dessous sont des **maquettes annotées**, pas des captures d’une session Power BI, Snowsight ou Cortex. Leurs mesures ont été recalculées depuis les CSV synthétiques livrés ; le navigateur Fabric exige une connexion de groupe et aucun compte Snowflake cible n’est fourni au dépôt. Ouvrez les liens authentifiés de votre fiche à côté du guide et remplacez les repères par les captures de votre propre session seulement si les responsables les autorisent. Les étapes non préparées restent « non testées ».
+
 ```mermaid
 flowchart LR
 	P[Préparer les accès] --> D[Lire les données]
@@ -68,31 +72,56 @@ Utilisez l’archive [`CrossLab-Industry-Snowflake.zip`](../kits/CrossLab-Indust
 
 Voir aussi [le schéma et la préparation du scénario Industry](scenario-industry.html).
 
+### Écran 1 — ouvrir le parcours et le rapport Fabric
+
+<figure><a href="assets/workshop/industry-report.svg"><img src="assets/workshop/industry-report.svg" alt="Maquette du Task Flow Refinery 01 et du classement synthétique des neuf lignes de production pour la semaine du 23 au 29 novembre 2026" loading="lazy" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : Task Flow, période et résultat de référence. Elle n’est pas une capture du rapport Power BI.</figcaption></figure>
+
+Pour le groupe de référence, ouvrez le [portail sécurisé Refinery 01](https://app.powerbi.com/groups/c7fb5dc9-df36-45e4-b955-809aeff196c1/appbackends/7e311c25-07fb-426c-8dfb-ba963a3e52d7?ctid=51336baf-4969-42f8-9001-867d642703c5), puis le [rapport Industry 01](https://app.powerbi.com/groups/c7fb5dc9-df36-45e4-b955-809aeff196c1/reports/4bf06ae4-e6fd-40ee-8f2f-f0f3ccca7d38?ctid=51336baf-4969-42f8-9001-867d642703c5). Ces liens demandent l’accès au tenant CrossLab. Les autres groupes utilisent les liens de leur propre fiche, jamais les liens group 01 d’un autre groupe.
+
 ## 1. Se repérer dans Fabric · 15 min
 
-Ouvrez le workspace de la fiche, puis le Task Flow, le rapport et le Lakehouse. La table de faits est `operations.DemoShiftPerformance`; le rapport Power BI utilise le modèle Direct Lake en étoile. Les dimensions sont `DimProductionDate`, `DimProductionLine`, `DimProductionShift` et `DimProductionProduct`. `PlantId` est un attribut de ligne. Notez l’objectif de la question et ses dates.
+1. Dans le workspace indiqué sur votre fiche, sélectionnez **Task Flow** et suivez les cinq cartes : démarrage, chargement, contrôle des données, KPI, agent. Les flèches sont des repères ; elles ne lancent aucun pipeline.
+2. Ouvrez le Lakehouse **IndustryPipelineDemoLakehouse** et repérez `operations.DemoShiftPerformance`. Les dimensions `DimProductionDate`, `DimProductionLine`, `DimProductionShift` et `DimProductionProduct` alimentent le modèle Direct Lake. `PlantId` est un attribut de ligne.
+3. Dans le rapport préparé, gardez la période du 23 au 29 novembre 2026 inclus et comparez la ligne, les unités planifiées, produites, bonnes et rejetées. Les montants/volumes affichés par cette démo sont **synthétiques**.
+4. Notez la référence avant d’ouvrir un agent : `P02-L03`, 14 103 planifiées, 10 844 produites, 585 rejets et 10 259 bonnes. Le déficit de 3 844 unités se décompose en 3 259 d’écart de production et 585 de rejets.
 
-## 2. Lire le même cas dans Snowflake · 25 min
+## 2. Comparer le résultat à Snowflake · 25 min
 
-Sous le rôle et le warehouse fournis, ouvrez la base et la vue de référence dans le schéma `KIT`. Examinez le grain date × ligne × shift et demandez à l’agent Cortex natif : « Which line missed its good-unit target most in the week of November 23, 2026: low output or rejects? »
+<figure><a href="assets/workshop/industry-proof.svg"><img src="assets/workshop/industry-proof.svg" alt="Maquette comparant la requête SQL de référence sur le kit Industry et la réponse synthétique de l’agent Fabric" loading="lazy" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : contrôle numérique indépendant et périmètre de l’agent. Aucun résultat Snowsight en direct n’est représenté.</figcaption></figure>
 
-Vérifiez que la réponse suit `GoodUnits = ProducedUnits - RejectedUnits` et `Shortfall = OutputGap + RejectedUnits`. Résultat attendu : `P02-L03`, 14 103 planifiées, 10 259 unités bonnes, déficit 3 844 = gap de production 3 259 + 585 rejets. Une réponse seule ne suffit pas : observez l’appel Analyst et la requête exécutée.
+Cette étape Snowflake se fait seulement si l’organisateur a installé le kit et fourni un compte, un rôle et un warehouse autorisés. Le kit Finance/Industry est un **instantané de démonstration**, pas la base opérationnelle de Refinery. Vérifiez les cinq comptages : fait (1 512), Date (56), Line (9), Shift (3) et Product (10). Dans le schéma `KIT`, exécutez la référence suivante pour contrôler la semaine ; elle n’active ni lecture OneLake ni accès CRM :
 
-## 3. Lire les tables Fabric par OneLake · 20 min — si le chemin est validé
+```sql
+SELECT LineId,
+	   SUM(PlannedUnits) AS Planned,
+	   SUM(ProducedUnits) AS Produced,
+	   SUM(RejectedUnits) AS Rejected,
+	   SUM(ProducedUnits) - SUM(RejectedUnits) AS GoodUnits,
+	   SUM(PlannedUnits) - SUM(ProducedUnits) AS OutputGap,
+	   SUM(PlannedUnits) - SUM(ProducedUnits) + SUM(RejectedUnits) AS Shortfall
+FROM DemoShiftPerformance
+WHERE ProductionDate >= '2026-11-23' AND ProductionDate < '2026-11-30'
+GROUP BY LineId
+ORDER BY Shortfall DESC;
+```
 
-Cette étape est distincte du snapshot natif. L’organisateur doit avoir vérifié conversion Delta vers Iceberg, dernières métadonnées, réseau, identité et portée de lecture. Dans Snowflake, utilisez les références de `FABRIC_RO`, comparez les comptes et les tables avec la requête SQL Fabric et **n’affirmez pas que les données sont live**. Lisez une ligne de faits et une dimension ; contrôlez fraîcheur et clés.
+Résultat attendu : `P02-L03`, 14 103 planifiées, 10 844 produites, 585 rejetées, 10 259 bonnes et déficit 3 844 = 3 259 de gap + 585 rejets. Vérifiez le rôle, l’ID de requête et la période. Si le Snowflake cible n’a pas été préparé, laissez cette étape « non testée » au lieu de créer un environnement vous-même.
 
-Si le volume/consentement ou les fichiers de métadonnées n’ont pas été validés avant l’atelier, marquez cette étape « non testée » et passez à l’étape MCP. Ne tentez pas de contourner le refus de sécurité.
+## 3. Comparer avec le Data Agent publié · 20 min
 
-## 4. Questionner le Data Agent publié · 20 min
+Dans une nouvelle conversation du [Data Agent Refinery 01](https://app.powerbi.com/groups/c7fb5dc9-df36-45e4-b955-809aeff196c1/aiskills/75e5f390-a6ff-4dd7-8c08-c7f0bc5cb477?ctid=51336baf-4969-42f8-9001-867d642703c5), posez : « Which line missed its good-unit target most in the week of November 23, 2026: low output or rejects? » Comparez les valeurs au rapport et à la référence SQL.
 
-Dans l’interface de l’agent ou avec le client MCP autorisé de la fiche, demandez la même question de production. Vérifiez l’agent, l’outil annoncé, le scope de jeton Fabric et la réponse avec SQL. Le Data Agent de groupe est configuré sur la table de faits ; la présence des dimensions dans le modèle Power BI ne change pas automatiquement son périmètre.
+L’agent publié de ce groupe démo est borné au fait `operations.DemoShiftPerformance`; le modèle Direct Lake en étoile ne lui ajoute pas automatiquement les dimensions. Inspectez la source/trace accessible et notez si l’agent a justifié le même calcul. La maquette ci-dessus reprend la réponse de référence documentée, pas une capture d’écran.
 
-L’interface directe du Data Agent et un client MCP autonome sont des tests séparés. Un connecteur Snowflake Cortex → MCP Fabric est optionnel, désactivé/non validé et ne fait pas partie de cette recette de base.
+## 4. OneLake et CRM Industry · 20 min, si les accès sont préparés
+
+La lecture OneLake/Iceberg est une **autre** preuve, facultative : elle exige une conversion Delta réussie, une métadonnée relevée dans Fabric, un accès Snowflake en lecture approuvé et une validation préalable de l’identité et du réseau. Le CRM cible est encore un autre domaine et n’est contenu ni dans le snapshot local, ni dans l’agent de production du groupe.
+
+Si un organisateur a fourni la portée et les tests, comparez une lecture Fabric dans Snowflake, l’agent Cortex CRM et l’agent Fabric **séparément**. Ne joignez pas CRM et production sans clé métier, période, allowlist et trace d’orchestration approuvées. Le connecteur Snowflake Cortex → MCP Fabric reste optionnel et n’est pas configuré par ces kits.
 
 ## 5. Comparer et restituer · 10 min
 
-Montrez le même KPI dans Power BI, la référence native Snowflake, l’éventuelle lecture OneLake et l’éventuelle réponse Data Agent MCP. Assurez-vous que période, ligne, unités et source concordent. Distinguez les tests réussis, non testés et bloqués ; une réponse cohérente ne constitue pas une preuve d’accès à la source attendue.
+Montrez le rapport Fabric, la sortie SQL Snowflake si elle a réellement été exécutée et la réponse du Data Agent. Alignez semaine, ligne, unité et formule. Notez séparément chaque preuve OneLake/CRM effectivement testée ; sinon, marquez « non testé ». Une valeur identique n’est pas la preuve que les agents ont consulté la même source.
 
 # Parcours Finance — Finance Snowflake, self-service Fabric · 90 min
 
@@ -100,21 +129,43 @@ Utilisez le ZIP [`CrossLab-Finance-Snowflake.zip`](../kits/CrossLab-Finance-Snow
 
 Voir aussi [l’architecture Finance](scenario-finance.html).
 
-## 1. Comprendre les deux domaines · 15 min
+### Écran 1 — ouvrir le parcours et le rapport Finance
 
-Ouvrez les vues Finance/rapport et identifiez les indicateurs Snowflake fournis dans la fiche. Dans Fabric, ouvrez le rapport ou le modèle de self-service préparé à partir de SharePoint. Le contenu SharePoint peut être un document ou une liste de référence, une saisie métier ou une autre donnée de self-service : **ne supposez pas sa forme** avant l’ouverture de la fiche. Repérez le propriétaire, la date et les permissions effectives.
+<figure><a href="assets/workshop/finance-report.svg"><img src="assets/workshop/finance-report.svg" alt="Maquette du Task Flow Finance 01, de la période Q3 et des écarts synthétiques par site et catégorie" loading="lazy" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : rapport du snapshot Finance démo. Les montants ne sont pas ceux d’une entreprise cliente.</figcaption></figure>
 
-## 2. Interroger le domaine Finance dans Snowflake · 25 min
+Pour le groupe de référence, ouvrez le [portail sécurisé Finance 01](https://app.powerbi.com/groups/f6277b8e-f922-4e27-8352-65665b1657a9/appbackends/15371442-04e9-434c-a396-754c1a44d970?ctid=51336baf-4969-42f8-9001-867d642703c5), puis le [rapport Finance 01](https://app.powerbi.com/groups/f6277b8e-f922-4e27-8352-65665b1657a9/reports/9c11fa1f-a2d5-4fd8-83ad-cc7dbfe1fb7c?ctid=51336baf-4969-42f8-9001-867d642703c5). Les comptes group 02/03 suivent leur propre fiche d’accès.
 
-Ouvrez la semantic view ou le Cortex Agent Finance préparé. Demandez l’indicateur de la fiche pour la même période et le même périmètre. Vérifiez le rôle, l’entrepôt, la source et le SQL Analyst. Comparez au résultat SQL de référence ; mentionnez devise, unités, agrégation et éventuelles périodes partielles. Si l’organisateur a fourni seulement le snapshot CrossLab, indiquez qu’il est synthétique : l’analyse ne devient pas automatiquement une réponse sur les comptes Finance réels.
+## 1. Explorer le workspace Finance de démonstration · 15 min
 
-## 3. Explorer le self-service Fabric/SharePoint · 20 min
+1. Dans le workspace de la fiche, suivez le Task Flow et ouvrez **FinancePipelineDemoLakehouse**. La table de démonstration est `dbo.DemoOperatingSpend`; le pipeline et le notebook chargent deux CSV synthétiques, qui ne contiennent aucune donnée Finance d’entreprise.
+2. Ouvrez le rapport Power BI FinanceOperatingSpendOverview. La fenêtre fixe est Q3 civil 2026 : du 1er juillet inclus au 1er octobre exclu, en USD. Repérez les six sites, puis concentrez-vous sur `LO04` et sa ventilation par catégorie.
+3. Valeur de référence de la démonstration : `LO04` dépasse le budget de 40 369,14 USD ; Energy & Utilities contribue 26 048,51 USD. Le jeu compte 864 lignes, 24 mois, 6 sites, 6 catégories et 1 devise. `LO04` est un code synthétique, pas une localisation réelle.
 
-Avec les accès approuvés, ouvrez le rapport ou le Data Agent self-service. Confirmez que les résultats proviennent de la sortie Fabric préparée et que le site/liste source correspond à la fiche. Ne parcourez que l’allowlist autorisée. Un refus est à signaler au propriétaire M365, pas à contourner en changeant d’identité, en élargissant la connexion ou en ajoutant un fichier au kit.
+## 2. Réconcilier la démonstration Finance avec Snowflake · 20 min
 
-## 4. Réunir les réponses, uniquement si le pont est préparé · 20 min
+<figure><a href="assets/workshop/finance-proof.svg"><img src="assets/workshop/finance-proof.svg" alt="Maquette comparant le calcul du snapshot Finance dans SQL et le résultat de référence de l’agent Fabric" loading="lazy" width="1280" style="max-width:100%;height:auto"></a><figcaption>Maquette annotée : l’agent démo et le kit Snowflake doivent être comparés au même filtre. Aucun SQL Snowflake en direct n’est capturé.</figcaption></figure>
 
-Demandez séparément l’indicateur Finance à Cortex et le contexte self-service à l’agent Fabric. Si un orchestrateur approuvé existe, envoyez ensuite la question combinée et vérifiez sa trace, la source utilisée par chaque agent, la période et les rôles. Si une jointure est requise, demandez si une allowlist Finance a été mirrorée dans Fabric ou si la table self-service a été publiée à Snowflake via OneLake/Iceberg. Sans pont observé et testé, les deux réponses restent séparées : aucune jointure n’est prouvée.
+Si l’organisateur a réellement préparé le compte et le rôle du kit Snowflake, contrôlez d’abord les effectifs : fait 864, Mois 24, Site 6, Catégorie 6, Devise 1. La base du kit `CROSSLAB_FINANCE_G01`, schéma `KIT`, est un snapshot synthétique indépendant du système Finance cible. Pour comparer le classement des sites :
+
+```sql
+SELECT LocationId,
+			 SUM(ActualAmount - BudgetAmount) AS VarianceUsd
+FROM DemoOperatingSpend
+WHERE MonthStart >= '2026-07-01' AND MonthStart < '2026-10-01'
+	AND CurrencyCode = 'USD'
+GROUP BY LocationId
+ORDER BY VarianceUsd DESC;
+```
+
+Pour analyser LO04, ajoutez `AND LocationId = 'LO04'` et regroupez par `SpendCategory`. Vérifiez la requête Analyst, le rôle et les valeurs au centime ; Delta/SQL conserve le type décimal, tandis que le modèle Power BI expose les montants en double. Si Snowflake n’a pas été provisionné par l’organisateur, cette lecture est « non testée ».
+
+## 3. Séparer le Finance cible du snapshot · 25 min
+
+L’architecture métier demandée place Finance dans Snowflake et le self-service, notamment SharePoint, dans Fabric. **Ces sources d’entreprise SharePoint et Finance ne sont pas dans les kits CrossLab et les captures de démonstration ne les représentent pas.** Si une fiche organisateur confirme un site SharePoint, une liste blanche, un rapport et un Data Agent déjà autorisés, ouvrez-les sous le compte participant et notez le site/liste, la date, le périmètre et le propriétaire. Sinon, utilisez ce temps pour comparer avec les propriétaires l’écran attendu, l’allowlist et les critères de recette ; ne créez pas de connexion ou de données fictives.
+
+## 4. Question Finance croisée · 20 min, uniquement si le pont est préparé
+
+Si des agents d’entreprise sont disponibles et prétestés, demandez d’abord séparément l’indicateur Finance et le contexte self-service ; contrôlez leurs sources. Une question combinée n’est permise que via un orchestrateur approuvé, après preuve d’un pont (miroir Finance allowlisté ou lecture OneLake/Iceberg) et d’une clé de rapprochement autorisée. Sans ces preuves, n’inventez pas le résultat : décrivez les deux réponses distinctes et consignez la jointure « non testée ».
 
 ## 5. Restituer · 10 min
 
